@@ -1,0 +1,9 @@
+slug: faster-reviews
+order: 2
+title: Ship faster with confident reviews
+question: How do you keep reviews fast as agents write more of the code?
+answer: >-
+  Let an agent check every pull request against your own rules before a person sees it: tests for new behavior, risky changes to shared code, security basics. Reviewers then spend their time on design and intent, the changes that need human judgment, and pull requests merge sooner without lowering the bar.
+priority: normal
+reading:
+  - /ai-brief/cases/airbnb-test-migration/

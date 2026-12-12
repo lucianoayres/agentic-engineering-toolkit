@@ -1,0 +1,10 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "agentic-engineering-toolkit",
+  "description": "Open-source agent tools to level up your engineering organization.",
+  "owner": {
+    "name": "Luciano Ayres",
+    "url": "https://lucianoayres.com"
+  },
+  "plugins": []
+}

@@ -1,0 +1,9 @@
+slug: ai-features
+order: 6
+title: Build AI features that last
+question: How do you upgrade models with confidence?
+answer: >-
+  Keep a small evaluation suite next to the code of every AI feature and run it on each model, prompt or retrieval change, the same way you run unit tests. Regressions show up before customers see them, and you can adopt a better or cheaper model the week it ships instead of waiting months to feel safe.
+priority: normal
+reading:
+  - /notes/how-to-know-your-ai-product-works/

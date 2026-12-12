@@ -1,0 +1,84 @@
+{
+  "name": "agentic-engineering-toolkit",
+  "description": "Open-source agent tools to level up your engineering organization.",
+  "repo": "https://github.com/lucianoayres/agentic-engineering-toolkit",
+  "site": "https://lucianoayres.com/tools/",
+  "license": "MIT",
+  "goals": [
+    {
+      "slug": "scale-agents",
+      "title": "Scale agents across teams",
+      "question": "How do you get every team getting the most out of coding agents?",
+      "answer": "Start with the repositories. Give each one a short agent brief, the commands agents need and the rules they follow, so agents start every task with the right context. Then roll out one shared setup of skills, hooks and settings, so every team begins from the same strong baseline and improvements reach everyone at once.",
+      "reading": [],
+      "tools": []
+    },
+    {
+      "slug": "faster-reviews",
+      "title": "Ship faster with confident reviews",
+      "question": "How do you keep reviews fast as agents write more of the code?",
+      "answer": "Let an agent check every pull request against your own rules before a person sees it: tests for new behavior, risky changes to shared code, security basics. Reviewers then spend their time on design and intent, the changes that need human judgment, and pull requests merge sooner without lowering the bar.",
+      "reading": [
+        "/ai-brief/cases/airbnb-test-migration/"
+      ],
+      "tools": []
+    },
+    {
+      "slug": "agent-autonomy",
+      "title": "Give agents more autonomy, safely",
+      "question": "How do you safely give coding agents more autonomy?",
+      "answer": "Put the guardrails in code rather than in reminders. Check risky actions before they run, keep a record of what agents did, and test your setup against hostile input hidden in issues and documents. With those in place, agents can take on bigger tasks with less supervision, and people step in only where judgment matters.",
+      "reading": [
+        "/notes/rogue-ai-agents-are-a-safeguards-problem/"
+      ],
+      "tools": []
+    },
+    {
+      "slug": "show-impact",
+      "title": "Show the impact",
+      "question": "How much faster are your teams delivering with AI?",
+      "answer": "Measure it from data you already have. Your git and pull request history shows cycle time, rework and reverts before and after adoption, team by team. Pair those numbers with what your engineers tell you about where agents help, and you have an answer leadership can trust and a clear view of where to invest next.",
+      "reading": [
+        "/notes/listen-to-your-engineers-before-measuring-ai/"
+      ],
+      "tools": []
+    },
+    {
+      "slug": "agent-spend",
+      "title": "Get more from every token",
+      "question": "Where does your agent spend create the most value?",
+      "answer": "See usage by repository, team and kind of task, using the session logs your agents already keep on each machine. Put budgets and model choices where they matter, keep the most capable models for the work that needs them, and move spend toward the tasks that pay back the most for your teams.",
+      "reading": [],
+      "tools": []
+    },
+    {
+      "slug": "ai-features",
+      "title": "Build AI features that last",
+      "question": "How do you upgrade models with confidence?",
+      "answer": "Keep a small evaluation suite next to the code of every AI feature and run it on each model, prompt or retrieval change, the same way you run unit tests. Regressions show up before customers see them, and you can adopt a better or cheaper model the week it ships instead of waiting months to feel safe.",
+      "reading": [
+        "/notes/how-to-know-your-ai-product-works/"
+      ],
+      "tools": []
+    },
+    {
+      "slug": "modernize",
+      "title": "Modernize legacy code faster",
+      "question": "How do you use agents to modernize a codebase in weeks, not years?",
+      "answer": "Map the codebase first: its modules, dependencies and test coverage. Split the migration into small, reviewable chunks with tests as the gate for each one, then let agents work through them in parallel while people review the results. Work that used to take years becomes a steady stream of safe changes merged in weeks.",
+      "reading": [
+        "/ai-brief/cases/airbnb-test-migration/"
+      ],
+      "tools": []
+    },
+    {
+      "slug": "onboarding",
+      "title": "Onboard engineers faster",
+      "question": "How do new engineers become productive in a codebase in days?",
+      "answer": "Generate an onboarding guide from the code itself: the architecture, the important paths, how to run and test everything, and where the tricky parts are. Keep it current with a check that flags documentation that drifts from the code, so new engineers, and the agents working beside them, always start from an accurate picture.",
+      "reading": [],
+      "tools": []
+    }
+  ],
+  "tools": []
+}

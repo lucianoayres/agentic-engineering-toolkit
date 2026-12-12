@@ -1,0 +1,9 @@
+slug: modernize
+order: 7
+title: Modernize legacy code faster
+question: How do you use agents to modernize a codebase in weeks, not years?
+answer: >-
+  Map the codebase first: its modules, dependencies and test coverage. Split the migration into small, reviewable chunks with tests as the gate for each one, then let agents work through them in parallel while people review the results. Work that used to take years becomes a steady stream of safe changes merged in weeks.
+priority: normal
+reading:
+  - /ai-brief/cases/airbnb-test-migration/

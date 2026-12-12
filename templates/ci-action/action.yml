@@ -1,0 +1,19 @@
+name: __NAME__
+description: >-
+  __JOB__
+author: Luciano Ayres
+inputs:
+  path:
+    description: Directory to check, relative to the repository root.
+    default: .
+  max-lines:
+    description: Largest file allowed, in lines.
+    default: '1000'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_MAX_LINES: ${{ inputs.max-lines }}
+      run: node "$GITHUB_ACTION_PATH/bin/check.mjs" "$INPUT_PATH" --max-lines "$INPUT_MAX_LINES"

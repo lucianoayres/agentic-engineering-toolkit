@@ -1,0 +1,9 @@
+slug: show-impact
+order: 4
+title: Show the impact
+question: How much faster are your teams delivering with AI?
+answer: >-
+  Measure it from data you already have. Your git and pull request history shows cycle time, rework and reverts before and after adoption, team by team. Pair those numbers with what your engineers tell you about where agents help, and you have an answer leadership can trust and a clear view of where to invest next.
+priority: normal
+reading:
+  - /notes/listen-to-your-engineers-before-measuring-ai/

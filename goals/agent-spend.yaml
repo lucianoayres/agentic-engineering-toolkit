@@ -1,0 +1,7 @@
+slug: agent-spend
+order: 5
+title: Get more from every token
+question: Where does your agent spend create the most value?
+answer: >-
+  See usage by repository, team and kind of task, using the session logs your agents already keep on each machine. Put budgets and model choices where they matter, keep the most capable models for the work that needs them, and move spend toward the tasks that pay back the most for your teams.
+priority: normal

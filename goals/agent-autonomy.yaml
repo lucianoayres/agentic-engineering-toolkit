@@ -1,0 +1,9 @@
+slug: agent-autonomy
+order: 3
+title: Give agents more autonomy, safely
+question: How do you safely give coding agents more autonomy?
+answer: >-
+  Put the guardrails in code rather than in reminders. Check risky actions before they run, keep a record of what agents did, and test your setup against hostile input hidden in issues and documents. With those in place, agents can take on bigger tasks with less supervision, and people step in only where judgment matters.
+priority: normal
+reading:
+  - /notes/rogue-ai-agents-are-a-safeguards-problem/

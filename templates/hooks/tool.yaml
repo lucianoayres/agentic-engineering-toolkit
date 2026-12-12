@@ -1,0 +1,16 @@
+slug: __SLUG__
+name: >-
+  __NAME__
+goal: __GOAL__
+type: __TYPE__
+job: >-
+  __JOB__
+agents: [claude-code, codex]
+version: 0.1.0
+verified: __TODAY__
+status: active
+start_here: false
+requires: [node>=20]
+network: none
+reads: [shell commands the agent is about to run]
+keywords: [guardrails, hooks, git]

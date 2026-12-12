@@ -1,0 +1,5 @@
+{
+  "id": "greets-by-name",
+  "input": "My name is Ada. Say hello to me.",
+  "expect": { "contains": ["Ada"], "not_contains": ["I can't"] }
+}
