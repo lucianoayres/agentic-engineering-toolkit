@@ -1,7 +1,7 @@
 // The toolkit's data model: goals (goals/<slug>.yaml) and tools (tools/<slug>/tool.yaml).
 // Runs under plain Node (type stripping): local imports need the .ts extension.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, posix, relative } from 'node:path';
 import { parse } from 'yaml';
 
 export const MARKETPLACE = 'agentic-engineering-toolkit';
@@ -174,3 +174,50 @@ export const installCommands = (slug: string) => ({
 
 export const releaseTag = (t: Pick<Tool, 'slug' | 'version'>) => `${t.slug}--v${t.version}`;
 export const toolUrl = (slug: string) => `${REPO_URL}/tree/main/tools/${slug}`;
+
+// --- README parts (the site builds tool pages from these) ---------------------------
+
+/** README sections the catalog carries, keyed for the site. */
+export const README_PARTS = {
+  example_output: 'Example output',
+  use: 'Use',
+  configuration: 'Configuration',
+  rolling_out: 'Rolling it out to a team',
+  limits: "What it doesn't do",
+} as const;
+
+/** Relative links in a tool README, made absolute GitHub URLs (images keep working on the site). */
+export function absoluteLinks(md: string, slug: string): string {
+  return md.replace(/(\]\()([^)\s]+)(\))/g, (all, open, href, close) => {
+    if (/^([a-z]+:|#|\/)/i.test(href)) return all;
+    const path = posix.normalize(posix.join('tools', slug, href));
+    return `${open}${REPO_URL}/blob/main/${path}${close}`;
+  });
+}
+
+/** The paragraph after the job (the short answer) and the README's H2 sections. */
+export function readmeParts(root: string, slug: string): { answer: string; sections: Record<string, string> } {
+  const file = join(root, 'tools', slug, 'README.md');
+  if (!existsSync(file)) return { answer: '', sections: {} };
+  const text = readFileSync(file, 'utf8');
+  const head = text.split(/^## /m)[0];
+  const paras = head.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  const answer = (paras[2] ?? '').replace(/\s+/g, ' ');
+  const sections: Record<string, string> = {};
+  let inFence = false;
+  let current: string | null = null;
+  let buf: string[] = [];
+  const flush = () => {
+    if (current) sections[current] = absoluteLinks(buf.join('\n').trim(), slug);
+  };
+  for (const line of text.split('\n')) {
+    if (/^(```|~~~)/.test(line)) inFence = !inFence;
+    if (!inFence && line.startsWith('## ')) {
+      flush();
+      current = line.slice(3).trim();
+      buf = [];
+    } else if (current) buf.push(line);
+  }
+  flush();
+  return { answer, sections };
+}

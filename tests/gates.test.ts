@@ -40,7 +40,8 @@ test('schema: typos, a bad job, a superseded tool without a replacement, and a s
 test('readme: a missing section fails', () => {
   const root = rootWithTool();
   edit(root, `${T}/README.md`, (s) => s.replace("## What it doesn't do", '## Limits'));
-  assert.deepEqual(gates(checkRepo(root)), ['readme']);
+  // The catalog carries README sections, so the generated files go stale too.
+  assert.deepEqual(gates(checkRepo(root)), ['generated', 'readme']);
 });
 
 test('readme: a first paragraph that differs from the job fails', () => {
@@ -95,4 +96,10 @@ test('secrets: a planted key fails, wherever it is', () => {
   const fake = ['sk', 'ant', 'api03'].join('-') + '-' + 'Zx9'.repeat(14);
   appendFileSync(join(root, `${T}/tests/fixtures.txt`), `key=${fake}\n`);
   assert.deepEqual(gates(checkRepo(root)), ['secrets']);
+});
+
+test('readme: the paragraph after the job must be a 40–80 word short answer', () => {
+  const root = rootWithTool();
+  edit(root, `${T}/README.md`, (s) => s.replace(/^(# .*\n\n.*\n\n)[^\n#][^\n]*\n\n/, '$1Too short.\n\n'));
+  assert.match(checkRepo(root).map((f) => f.message).join('\n'), /short answer: 40–80 words/);
 });

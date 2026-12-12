@@ -2,6 +2,8 @@
 
 __JOB__
 
+What this tool gives your team, in two or three sentences: the problem it removes, what it does about it, and what changes once it is installed. This paragraph is the short answer on the tool page, so keep it between forty and eighty words and write it for an engineering leader.
+
 ## Example output
 
 ```text

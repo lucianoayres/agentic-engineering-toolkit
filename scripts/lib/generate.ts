@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   AGENT_LABEL, AGENTS, AUTHOR, MARKETPLACE, REPO_URL, SITE_URL, TYPE_LABEL,
-  hasPluginComponents, installCommands, releaseTag, sortedGoals, sortedListings, sortedTools, toolUrl,
+  hasPluginComponents, installCommands, README_PARTS, readmeParts, releaseTag, sortedGoals, sortedListings, sortedTools, toolUrl,
   type Goal, type Listing, type Rec, type Tool,
 } from './model.ts';
 
@@ -33,7 +33,9 @@ export function catalog(root: string, goalRecs: Rec<Goal>[], toolRecs: Rec<Tool>
       tools: tools.filter((t) => t.goal === g.slug).map((t) => t.slug),
       listings: listings.filter((l) => l.goal === g.slug).map((l) => l.slug),
     })),
-    tools: tools.map((t) => ({
+    tools: tools.map((t) => {
+      const parts = readmeParts(root, t.slug);
+      return {
       slug: t.slug,
       name: t.name,
       goal: t.goal,
@@ -53,7 +55,10 @@ export function catalog(root: string, goalRecs: Rec<Goal>[], toolRecs: Rec<Tool>
       url: toolUrl(t.slug),
       release_tag: releaseTag(t),
       install: hasPluginComponents(root, t.slug) ? installCommands(t.slug) : null,
-    })),
+      answer: parts.answer,
+      readme: Object.fromEntries(Object.entries(README_PARTS).map(([key, heading]) => [key, parts.sections[heading] ?? ''])),
+    };
+    }),
     listings: listings.map((l) => ({
       slug: l.slug,
       name: l.name,

@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { generatedFiles } from './generate.ts';
-import { fileSize, loadGoals, loadListings, loadTools, walk, type Rec, type Tool } from './model.ts';
+import { fileSize, loadGoals, loadListings, loadTools, readmeParts, walk, type Rec, type Tool } from './model.ts';
 import { checkSchema, type Finding } from './schema.ts';
 
 export type { Finding };
@@ -31,6 +31,8 @@ export function checkReadme(root: string, rec: Rec<Tool>): Finding[] {
   const nonEmpty = lines.map((l) => l.trim()).filter(Boolean);
   if (nonEmpty[0] !== `# ${rec.data.name}`) out.push(bad(`must start with "# ${rec.data.name}"`));
   if (nonEmpty[1] !== rec.data.job) out.push(bad('the first paragraph must be the job sentence from tool.yaml, word for word'));
+  const answerWords = readmeParts(root, rec.slug).answer.split(/\s+/).filter(Boolean).length;
+  if (answerWords < 40 || answerWords > 80) out.push(bad(`the paragraph after the job is the short answer: 40–80 words (has ${answerWords})`));
   const h2 = lines.filter((l) => l.startsWith('## ')).map((l) => l.slice(3).trim());
   let at = -1;
   for (const want of README_HEADINGS) {

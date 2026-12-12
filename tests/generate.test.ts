@@ -83,3 +83,21 @@ test('a listing with a slug used by a tool or a bad repo fails the schema gate',
   assert.match(msgs, /already used by a goal or a tool/);
   assert.match(msgs, /repo must be a public GitHub repository/);
 });
+
+test('the catalog carries each tool\'s short answer and README sections, with links made absolute', async () => {
+  const { writeFileSync } = await import('node:fs');
+  const { build } = await import('../scripts/build.ts');
+  const root = rootWithTool();
+  const readme = read(root, 'tools/sample-tool/README.md').replace('## Configuration\n', '## Configuration\n\nSee [the guide](../../docs/rolling-out.md), the [changelog](CHANGELOG.md) and [the site](https://lucianoayres.com/).\n');
+  writeFileSync(join(root, 'tools/sample-tool/README.md'), readme);
+  build(root);
+  const t = JSON.parse(read(root, 'catalog.json')).tools[0];
+  const words = t.answer.split(/\s+/).length;
+  assert.ok(words >= 40 && words <= 80, `answer has ${words} words`);
+  assert.deepEqual(Object.keys(t.readme), ['example_output', 'use', 'configuration', 'rolling_out', 'limits']);
+  assert.match(t.readme.example_output, /```/);
+  assert.match(t.readme.configuration, /\(https:\/\/github\.com\/lucianoayres\/agentic-engineering-toolkit\/blob\/main\/docs\/rolling-out\.md\)/);
+  assert.match(t.readme.configuration, /\(https:\/\/github\.com\/lucianoayres\/agentic-engineering-toolkit\/blob\/main\/tools\/sample-tool\/CHANGELOG\.md\)/);
+  assert.match(t.readme.configuration, /\(https:\/\/lucianoayres\.com\/\)/);
+  assert.doesNotMatch(t.readme.use, /^## /m);
+});
