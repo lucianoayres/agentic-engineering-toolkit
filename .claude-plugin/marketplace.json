@@ -6,5 +6,23 @@
     "name": "Luciano Ayres",
     "url": "https://lucianoayres.com"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "agent-guardrails",
+      "source": "./tools/agent-guardrails",
+      "description": "Lets agents work with more autonomy by stopping secret leaks, force-pushes and destructive commands before they run.",
+      "version": "1.0.0",
+      "category": "agent-autonomy",
+      "keywords": [
+        "guardrails",
+        "hooks",
+        "security",
+        "secrets",
+        "git",
+        "safety"
+      ],
+      "homepage": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/agent-guardrails",
+      "license": "MIT"
+    }
+  ]
 }

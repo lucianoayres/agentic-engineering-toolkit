@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "agent-guardrails",
+  "version": "1.0.0",
+  "description": "Lets agents work with more autonomy by stopping secret leaks, force-pushes and destructive commands before they run.",
+  "author": {
+    "name": "Luciano Ayres",
+    "url": "https://lucianoayres.com"
+  },
+  "homepage": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/agent-guardrails",
+  "repository": "https://github.com/lucianoayres/agentic-engineering-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "guardrails",
+    "hooks",
+    "security",
+    "secrets",
+    "git",
+    "safety"
+  ]
+}

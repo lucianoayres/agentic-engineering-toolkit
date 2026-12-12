@@ -36,7 +36,7 @@ codex plugin add __SLUG__@agentic-engineering-toolkit
 
 ## Configuration
 
-Rules live in `hooks/check.mjs` (`RULES`): an id, a pattern and the reason shown to the agent.
+Rules live in `hooks/rules.mjs` (`RULES`): an id, a pattern and the reason shown to the agent.
 
 ## Rolling it out to a team
 

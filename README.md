@@ -3,7 +3,7 @@
 Open-source agent tools to level up your engineering organization.
 
 <!-- generated:badges -->
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![CI](https://github.com/lucianoayres/agentic-engineering-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/lucianoayres/agentic-engineering-toolkit/actions/workflows/ci.yml) [![Tools](https://img.shields.io/badge/tools-0-informational.svg)](#tools-by-goal) ![Works with Claude Code and Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-555.svg)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![CI](https://github.com/lucianoayres/agentic-engineering-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/lucianoayres/agentic-engineering-toolkit/actions/workflows/ci.yml) [![Tools](https://img.shields.io/badge/tools-1-informational.svg)](#tools-by-goal) ![Works with Claude Code and Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-555.svg)
 <!-- /generated:badges -->
 
 Each tool does one job for coding agents like Claude Code and Codex: skills, hooks, subagents, local MCP servers, eval kits and CI actions. Every tool installs with one command, runs on your machine or in your own CI, and gives you a first result in minutes.
@@ -33,13 +33,25 @@ New here? [Getting started](docs/getting-started.md) takes five minutes.
 ## Start here
 
 <!-- generated:start-here -->
-_The first tools are being prepared. Watch the repo to hear when they ship._
+### [Agent guardrails](tools/agent-guardrails/)
+
+Lets agents work with more autonomy by stopping secret leaks, force-pushes and destructive commands before they run.
+
+```sh
+claude plugin install agent-guardrails@agentic-engineering-toolkit
+```
 <!-- /generated:start-here -->
 
 ## Tools by goal
 
 <!-- generated:catalog -->
-_No tools yet._
+### Give agents more autonomy, safely
+
+_How do you safely give coding agents more autonomy?_
+
+| Tool | What it does | Type | Works with |
+|---|---|---|---|
+| [Agent guardrails](tools/agent-guardrails/) | Lets agents work with more autonomy by stopping secret leaks, force-pushes and destructive commands before they run. | Hooks | Claude Code, Codex |
 <!-- /generated:catalog -->
 
 ## Why you can run these at work

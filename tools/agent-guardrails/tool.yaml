@@ -1,0 +1,18 @@
+slug: agent-guardrails
+name: Agent guardrails
+goal: agent-autonomy
+type: hooks
+job: >-
+  Lets agents work with more autonomy by stopping secret leaks, force-pushes and destructive commands before they run.
+agents: [claude-code, codex]
+version: 1.0.0
+verified: 2026-12-11
+status: active
+start_here: true
+requires: [node>=18]
+network: none
+reads:
+  - shell commands and file edits the agent is about to make
+  - .agent-guardrails.json in the repository, if present
+  - git status of the working tree (only for commands that would discard changes)
+keywords: [guardrails, hooks, security, secrets, git, safety]
