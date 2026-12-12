@@ -18,15 +18,23 @@ const headers = (accept = 'application/json') => ({
   Accept: accept,
   ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
 });
+// The site's bot protection sometimes refuses requests from CI runners, so site sources get three
+// tries a little apart; a source still refused keeps last week's value.
 async function get(name: string, url: string, github = false): Promise<string | null> {
-  try {
-    const res = await fetch(url, { headers: github ? headers() : { 'User-Agent': 'agentic-engineering-toolkit signals' } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.text();
-  } catch (e) {
-    unavailable.push(`${name}: ${(e as Error).message}`);
-    return null;
+  let error = '';
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(url, { headers: github ? headers() : { 'User-Agent': 'agentic-engineering-toolkit signals' } });
+      if (res.ok) return await res.text();
+      error = `HTTP ${res.status}`;
+      if (res.status !== 403 && res.status < 500) break;
+    } catch (e) {
+      error = (e as Error).message;
+    }
+    if (attempt < 3) await new Promise((r) => setTimeout(r, 15000 * attempt));
   }
+  unavailable.push(`${name}: ${error}`);
+  return null;
 }
 
 const goals = sortedGoals(loadGoals(root));
