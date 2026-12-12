@@ -22,7 +22,9 @@ export function grade(output, expect = {}) {
 export function runCases(cmd, cases, timeoutSeconds = 120) {
   return cases.map((c) => {
     const r = spawnSync('sh', ['-c', cmd], { input: c.input, encoding: 'utf8', timeout: timeoutSeconds * 1000 });
-    if (r.error || r.status !== 0) return { id: c.id, pass: false, problems: [`command failed: ${r.error?.message ?? `exit ${r.status}`}`] };
+    // A command may exit without reading its input (EPIPE): its exit status and output still count.
+    const error = r.error?.code === 'EPIPE' && r.status !== null ? undefined : r.error;
+    if (error || r.status !== 0) return { id: c.id, pass: false, problems: [`command failed: ${error?.message ?? `exit ${r.status}`}`] };
     return { id: c.id, ...grade(r.stdout, c.expect) };
   });
 }

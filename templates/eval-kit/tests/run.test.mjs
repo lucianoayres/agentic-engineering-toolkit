@@ -22,3 +22,12 @@ test('a failing command is a failed case, not a crash', () => {
   assert.equal(r.pass, false);
   assert.match(r.problems[0], /exit 3/);
 });
+
+test('a command that exits without reading its input is graded on its exit status and output', () => {
+  // A large input fills the pipe, so writing it always hits a closed pipe (EPIPE).
+  const big = [{ ...cases[0], input: 'x'.repeat(1 << 20) }];
+  const [failed] = runCases('exit 3', big);
+  assert.match(failed.problems[0], /exit 3/);
+  const [answered] = runCases('echo "Hello Ada"', big);
+  assert.equal(answered.pass, true, answered.problems.join('; '));
+});
