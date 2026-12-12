@@ -10,7 +10,7 @@ One run, one backlog item: a new tool or an improvement, built on a branch, merg
 2. `STOP …`: reply with the reason and end. Commit nothing.
 3. `GO resume <item>`: an earlier run today started `<item>`. Fetch `origin/build/<item>` (the id with `:` replaced by `-`) if it exists and continue there.
 
-Note the start time: you will log the minutes.
+Note the start time: you will log the minutes. Before every push to `main`, run `git pull --rebase origin main` (the Signals workflow also commits on Sunday nights).
 
 ## 1. Inbox
 
