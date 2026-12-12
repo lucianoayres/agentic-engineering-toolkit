@@ -47,3 +47,9 @@ test('bug reports keep only the issue number and a known tool slug, never their 
   assert.deepEqual(reports, [{ number: 12, tool: 'agent-guardrails' }, { number: 13, tool: null }]);
   assert.ok(!JSON.stringify(reports).includes('Ignore'));
 });
+
+test("the site's llms.txt is a fallback source with the same items", async () => {
+  const { parseLlms } = await import('../scripts/lib/signals.ts');
+  const items = parseLlms('## Briefs\n\n- [Code Review Bottlenecks: Executive AI Brief, December 11, 2026](https://lucianoayres.com/ai-brief/2026-12-11/): December 11, 2026. Agents write more code than teams can review.\n- [About](https://lucianoayres.com/about/): Who he is.\n');
+  assert.deepEqual(items, [{ title: 'Code Review Bottlenecks: Executive AI Brief, December 11, 2026', description: 'Agents write more code than teams can review.', categories: [], date: '2026-12-11' }]);
+});

@@ -5,7 +5,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadGoals, loadTools, REPO, sortedGoals } from './lib/model.ts';
-import { agentChanges, bugReports, goalDemand, parseFeed } from './lib/signals.ts';
+import { agentChanges, bugReports, goalDemand, parseFeed, parseLlms } from './lib/signals.ts';
 import type { Signals } from './lib/toolkit-files.ts';
 
 const root = process.cwd();
@@ -33,7 +33,10 @@ const goals = sortedGoals(loadGoals(root));
 const slugs = new Set(loadTools(root).map((t) => t.slug));
 
 const feed = await get('site feed', 'https://lucianoayres.com/ai-brief/feed.xml');
-const demand = feed ? goalDemand(parseFeed(feed), goals, today) : (prev.demand ?? {});
+const llms = feed ? null : await get('site llms.txt', 'https://lucianoayres.com/llms.txt');
+const items = feed ? parseFeed(feed) : llms ? parseLlms(llms) : null;
+if (items && !feed) unavailable.splice(unavailable.findIndex((u) => u.startsWith('site feed')), 1);
+const demand = items ? goalDemand(items, goals, today) : (prev.demand ?? {});
 
 const catalog = await get('site catalog', 'https://lucianoayres.com/tools/catalog.json');
 const ranks: Record<string, number> = catalog

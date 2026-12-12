@@ -85,3 +85,11 @@ export function bugReports(issues: Issue[], toolSlugs: Set<string>): { number: n
     })
     .sort((a, b) => a.number - b.number);
 }
+
+/** The same items from the site's llms.txt ("- [Title](url): Month D, YYYY. Description"), a fallback for the feed. */
+export function parseLlms(text: string): FeedItem[] {
+  return [...text.matchAll(/^- \[([^\]]+)\]\((https?:\/\/[^)]+)\):\s*([A-Z][a-z]+ \d{1,2}, \d{4})\.\s*(.*)$/gm)].map(([, title, , date, description]) => {
+    const d = new Date(`${date} UTC`);
+    return { title, description: description.trim(), categories: [], date: Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10) };
+  });
+}
