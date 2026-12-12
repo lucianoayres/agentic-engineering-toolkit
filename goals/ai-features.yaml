@@ -7,3 +7,10 @@ answer: >-
 priority: normal
 reading:
   - /notes/how-to-know-your-ai-product-works/
+keywords:
+  - model upgrade
+  - eval
+  - evaluation
+  - benchmark
+  - model release
+  - new model

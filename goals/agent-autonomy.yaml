@@ -7,3 +7,11 @@ answer: >-
 priority: normal
 reading:
   - /notes/rogue-ai-agents-are-a-safeguards-problem/
+keywords:
+  - agent permissions
+  - autonomy
+  - guardrail
+  - prompt injection
+  - agent security
+  - AI security
+  - safeguard

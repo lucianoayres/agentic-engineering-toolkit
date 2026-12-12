@@ -1,0 +1,37 @@
+name: Signals
+
+# Weekly, Sunday 00:00 Recife, before the build run: refreshes .toolkit/signals.json (demand per goal
+# from the site's coverage, popularity ranks, Claude Code and Codex changes, open bug reports).
+on:
+  schedule:
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: signals
+  cancel-in-progress: false
+
+jobs:
+  signals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run --silent signals
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit when changed
+        run: |
+          if [ -z "$(git status --porcelain -- .toolkit/signals.json)" ]; then echo "Signals unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .toolkit/signals.json
+          git commit -m "Signals $(TZ=America/Recife date +%F)"
+          for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && break; sleep $((2 ** i)); done

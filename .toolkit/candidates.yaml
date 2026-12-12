@@ -1,0 +1,36 @@
+# Tool ideas not built yet. A candidate becomes tools/<slug>/ when it's built, and is then removed here.
+- slug: ai-pr-risk-reviewer
+  name: AI PR risk reviewer
+  goal: faster-reviews
+  type: subagent
+  job: Checks every pull request against your repo's rules, so reviewers focus on the changes that need them.
+- slug: agent-audit-log
+  name: Agent audit log
+  goal: agent-autonomy
+  type: hooks
+  job: Keeps a searchable record of every command and change agents make, ready for any audit.
+- slug: prompt-injection-test-pack
+  name: Prompt injection test pack
+  goal: agent-autonomy
+  type: eval-kit
+  job: Tests your agent setup against hostile inputs hidden in issues, docs and web pages.
+- slug: model-upgrade-evals
+  name: Model upgrade evals
+  goal: ai-features
+  type: eval-kit
+  job: Runs your AI feature's eval suite against a new model and reports what got better or worse.
+- slug: agent-spend-report
+  name: Agent spend report
+  goal: agent-spend
+  type: skill
+  job: Breaks agent usage down by repo and task from local session logs, with a budget warning.
+- slug: migration-planner
+  name: Migration planner
+  goal: modernize
+  type: skill
+  job: Maps a codebase and splits a migration into small, test-gated chunks agents can work through.
+- slug: onboarding-guide-generator
+  name: Onboarding guide generator
+  goal: onboarding
+  type: skill
+  job: Writes an onboarding guide from the code itself, covering architecture, hotspots, and how to run and test.

@@ -7,3 +7,10 @@ answer: >-
 priority: normal
 reading:
   - /ai-brief/cases/airbnb-test-migration/
+keywords:
+  - legacy
+  - modernization
+  - migration
+  - mainframe
+  - COBOL
+  - technical debt

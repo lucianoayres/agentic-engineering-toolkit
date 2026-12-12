@@ -38,6 +38,8 @@ export type Goal = {
   priority: (typeof PRIORITIES)[number];
   reading?: string[];
   notes?: string;
+  /** Terms that show demand for the goal in the site's coverage (signals). */
+  keywords?: string[];
 };
 
 export type Tool = {

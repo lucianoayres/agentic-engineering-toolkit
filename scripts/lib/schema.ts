@@ -12,7 +12,7 @@ const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SEMVER = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-const GOAL_KEYS = ['slug', 'order', 'title', 'question', 'answer', 'priority', 'reading', 'notes'];
+const GOAL_KEYS = ['slug', 'order', 'title', 'question', 'answer', 'priority', 'reading', 'notes', 'keywords'];
 const TOOL_KEYS = [
   'slug', 'name', 'goal', 'type', 'job', 'agents', 'version', 'verified', 'status', 'superseded_by',
   'start_here', 'requires', 'network', 'reads', 'keywords',
@@ -46,6 +46,7 @@ export function validateGoal(rec: Rec<Goal>): Finding[] {
   if (g.reading !== undefined && !(isStrList(g.reading) && g.reading.every((p) => p.startsWith('/') && p.endsWith('/'))))
     bad('reading must be a list of site paths that start and end with "/"');
   if (g.notes !== undefined && typeof g.notes !== 'string') bad('notes must be text');
+  if (g.keywords !== undefined && !(isStrList(g.keywords) && g.keywords.length <= 15)) bad('keywords must be a list of up to 15 terms');
   return out;
 }
 

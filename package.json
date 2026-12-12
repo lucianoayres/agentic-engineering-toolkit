@@ -13,7 +13,10 @@
     "test": "node --test \"tests/**/*.test.ts\" && node scripts/test-tools.ts",
     "verify": "npm run check && npm test",
     "new": "node scripts/new-tool.ts",
-    "smoke": "bash scripts/install-smoke.sh"
+    "smoke": "bash scripts/install-smoke.sh",
+    "signals": "node scripts/signals.ts",
+    "backlog": "node scripts/backlog.ts",
+    "park": "node scripts/park.ts"
   },
   "devDependencies": {
     "yaml": "2.9.1"

@@ -5,3 +5,9 @@ question: How do new engineers become productive in a codebase in days?
 answer: >-
   Generate an onboarding guide from the code itself: the architecture, the important paths, how to run and test everything, and where the tricky parts are. Keep it current with a check that flags documentation that drifts from the code, so new engineers, and the agents working beside them, always start from an accurate picture.
 priority: normal
+keywords:
+  - onboarding
+  - new engineer
+  - knowledge transfer
+  - documentation
+  - developer experience

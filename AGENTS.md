@@ -14,6 +14,9 @@ npm run new -- <slug> --type <type> --goal <goal> --name "<Name>" --job "<One se
 npm run smoke       # install every plugin from this checkout with Claude Code and Codex (isolated homes)
 node scripts/test-tools.ts <slug>        # one tool's tests
 node scripts/release.ts --dry-run        # list releases that would be created
+npm run signals     # refresh .toolkit/signals.json (site demand, popularity ranks, agent releases, bug reports)
+npm run backlog     # the ranked backlog with a reason per item (--json for the builder)
+npm run park -- <id> "<reason>"          # set a backlog item aside for 28 days
 ```
 
 Node 22.18 or later; scripts run `.ts` directly (local imports need the `.ts` extension).
@@ -25,7 +28,8 @@ Node 22.18 or later; scripts run `.ts` directly (local imports need the `.ts` ex
 - `templates/<type>/`: what `npm run new` copies (`skill`, `hooks`, `subagent`, `mcp`, `eval-kit`, `ci-action`; `plugin` starts from `skill`).
 - `scripts/`: build, check, new-tool, test-tools, release, install-smoke; logic in `scripts/lib/`.
 - `docs/`: public docs. `docs/compatibility.md` is generated.
-- `IDEAS.md`: Luciano's inbox, one idea per line.
+- `IDEAS.md`: Luciano's inbox, one idea per line. A build run turns each line into a `.toolkit/candidates.yaml` entry or a goal change, then deletes the line.
+- `.toolkit/`: maintenance files (signals, candidates, parked items, run procedures). Not part of any tool.
 
 ## Rules
 

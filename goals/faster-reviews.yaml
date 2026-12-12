@@ -7,3 +7,9 @@ answer: >-
 priority: normal
 reading:
   - /ai-brief/cases/airbnb-test-migration/
+keywords:
+  - code review
+  - pull request
+  - review
+  - software quality
+  - code quality

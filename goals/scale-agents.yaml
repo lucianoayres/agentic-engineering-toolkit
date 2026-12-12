@@ -5,3 +5,11 @@ question: How do you get every team getting the most out of coding agents?
 answer: >-
   Start with the repositories. Give each one a short agent brief, the commands agents need and the rules they follow, so agents start every task with the right context. Then roll out one shared setup of skills, hooks and settings, so every team begins from the same strong baseline and improvements reach everyone at once.
 priority: normal
+keywords:
+  - coding agent
+  - agentic
+  - developer productivity
+  - AGENTS.md
+  - agent adoption
+  - engineering team
+  - software engineering
