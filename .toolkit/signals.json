@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-12",
+  "demand": {},
+  "ranks": {},
+  "agents": {
+    "claude-code": {
+      "latest": "2.1.346",
+      "changes": []
+    },
+    "codex": {
+      "latest": "0.177.3",
+      "changes": []
+    }
+  },
+  "bugs": [],
+  "unavailable": [
+    "site feed: HTTP 403"
+  ]
+}
