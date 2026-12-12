@@ -15,7 +15,7 @@ test('a smoke run names the tools that failed to install', () => {
   assert.deepEqual(smokeFailures('✓ claude-code  agent-guardrails\n✗ codex        repo-readiness-audit (not installed)\n✗ claude plugin validate failed\n'), [{ tool: 'repo-readiness-audit', detail: 'codex: not installed' }, { tool: null, detail: 'claude plugin validate failed' }]);
 });
 
-test('green when every check passes; a dead link, a renamed model ID and a bug report each make it red, per tool', () => {
+test('green when every check passes; failing tests, a dead link and a renamed model ID make it red, per tool, and bug reports are listed', () => {
   const green = upkeepVerdict({ tests: { a: true, b: true }, smoke: [], links: [{ tool: 'a', url: 'https://ok.example/', status: 200 }], models: { a: ['claude-opus-5-5'] }, knownModels: new Set(['claude-opus-5-5']), bugs: [] });
   assert.deepEqual(green, { green: true, findings: [] });
   const red = upkeepVerdict({
@@ -33,6 +33,10 @@ test('green when every check passes; a dead link, a renamed model ID and a bug r
     { tool: 'b', check: 'tests', detail: 'its tests fail' },
     { tool: 'b', check: 'model', detail: 'claude-sonnet-3-7 is not a current model ID' },
   ]);
+  // An open bug report alone is listed but doesn't make the run red.
+  const bugOnly = upkeepVerdict({ tests: { a: true }, smoke: [], links: [], models: {}, knownModels: null, bugs: [{ number: 7, tool: 'a' }] });
+  assert.equal(bugOnly.green, true);
+  assert.equal(bugOnly.findings.length, 1);
   // Without the model list (page unreachable), model IDs aren't judged.
   assert.equal(upkeepVerdict({ tests: {}, smoke: [], links: [], models: { b: ['claude-sonnet-3-7'] }, knownModels: null, bugs: [] }).green, true);
 });

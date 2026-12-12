@@ -1,4 +1,4 @@
-// npm run upkeep [-- --write] — the monthly keyless checks: every tool's tests, an install smoke run
+// npm run upkeep [-- --write] [--require-agents] — the monthly keyless checks: every tool's tests, an install smoke run
 // with the installed Claude Code and Codex (when both are on the PATH), external links in tool
 // READMEs, Claude model IDs against the published model list, and open bug reports. Prints the
 // verdict as JSON (.toolkit/upkeep.json). With --write and a green verdict, sets every active tool's
@@ -28,7 +28,8 @@ if (has('claude') && has('codex')) {
   const r = spawnSync('bash', ['scripts/install-smoke.sh', root], { encoding: 'utf8' });
   smoke = smokeFailures(`${r.stdout}${r.stderr}`);
   if (r.status !== 0 && smoke.length === 0) smoke = [{ tool: null, detail: 'install smoke run failed' }];
-} else notes.push('smoke skipped: claude or codex is not installed');
+} else if (process.argv.includes('--require-agents')) smoke = [{ tool: null, detail: 'claude or codex is not installed, so nothing was checked against them' }];
+else notes.push('smoke skipped: claude or codex is not installed');
 
 async function status(url: string): Promise<number> {
   for (const method of ['HEAD', 'GET']) {

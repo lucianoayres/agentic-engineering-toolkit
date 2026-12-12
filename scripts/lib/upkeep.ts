@@ -45,7 +45,8 @@ export function upkeepVerdict(input: {
   for (const b of input.bugs) findings.push({ tool: b.tool, check: 'bug', detail: `open bug report #${b.number}` });
   const order = ['tests', 'smoke', 'link', 'model', 'bug'];
   findings.sort((a, b) => (a.tool ?? '').localeCompare(b.tool ?? '') || order.indexOf(a.check) - order.indexOf(b.check) || a.detail.localeCompare(b.detail));
-  return { green: findings.length === 0, findings };
+  // Bug reports are work for the run, not a compatibility failure: they don't hold back verified dates.
+  return { green: findings.every((f) => f.check === 'bug'), findings };
 }
 
 /** tool.yaml text with `verified:` set to the date, for active tools only. */
