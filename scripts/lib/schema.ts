@@ -2,7 +2,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  AGENTS, PRIORITIES, STATUSES, TYPES, hasPluginComponents,
+  AGENTS, LISTING_TYPES, PRIORITIES, STATUSES, TYPES, hasPluginComponents,
   type Goal, type Listing, type Rec, type Tool,
 } from './model.ts';
 
@@ -102,7 +102,7 @@ export function validateListing(rec: Rec<Listing>, goalSlugs: Set<string>, toolS
   if (goalSlugs.has(rec.slug) || toolSlugs.has(rec.slug)) bad(`slug "${rec.slug}" is already used by a goal or a tool`);
   if (!isStr(l.name) || l.name.length < 3 || l.name.length > 40) bad('name is required, 3–40 characters');
   if (!isStr(l.goal) || !goalSlugs.has(l.goal)) bad(`goal must be one of the goals in goals/ (got "${String(l.goal)}")`);
-  if (!TYPES.includes(l.type as never) || l.type === 'ci-action') bad('type must be a plugin type (not ci-action)');
+  if (!LISTING_TYPES.includes(l.type as never)) bad(`type must be one of ${LISTING_TYPES.join(', ')}`);
   if (!isStr(l.job) || l.job.length < 40 || l.job.length > 160 || !l.job.endsWith('.') || /\n/.test(l.job))
     bad('job is required: one sentence, 40–160 characters, ending with a period');
   if (!Array.isArray(l.agents) || l.agents.length === 0 || !l.agents.every((a) => AGENTS.includes(a as never))) bad(`agents must list ${AGENTS.join(' and/or ')}`);

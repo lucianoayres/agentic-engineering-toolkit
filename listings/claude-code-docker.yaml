@@ -1,0 +1,9 @@
+slug: claude-code-docker
+name: Claude Code Docker
+goal: agent-autonomy
+type: environment
+job: >-
+  Runs Claude Code in a Docker container with dev tools and Chromium, so agents can work freely on one project and reach nothing else on your machine.
+agents: [claude-code]
+repo: lucianoayres/claude-code-docker
+keywords: [docker, container, sandbox, isolation, devcontainer, playwright]

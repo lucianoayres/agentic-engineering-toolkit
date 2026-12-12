@@ -26,6 +26,7 @@ Node 22.18 or later; scripts run `.ts` directly (local imports need the `.ts` ex
 
 - `goals/<slug>.yaml`: the goals (order, title, question, 40–80 word answer, `priority: pin|normal|paused`, optional `reading`, `notes`). Slugs are permanent.
 - `tools/<slug>/`: one self-contained tool. `tool.yaml` (schema in `scripts/lib/schema.ts`), `README.md`, `CHANGELOG.md`, its components (`skills/`, `agents/`, `commands/`, `hooks/hooks.json`, `.mcp.json`, or `action.yml`), `tests/*.test.mjs`, optional `fixtures/` and `demo/`.
+- `listings/<slug>.yaml`: tools that live in their own repository (`slug`, `name`, `goal`, `type`, `job`, `agents`, `repo`, `keywords`). A plugin listing joins the marketplace; `type: environment` (a container or similar, set up from its repo) is in the catalog and README only, with `install: null`.
 - `templates/<type>/`: what `npm run new` copies (`skill`, `hooks`, `subagent`, `mcp`, `eval-kit`, `ci-action`; `plugin` starts from `skill`).
 - `scripts/`: build, check, new-tool, test-tools, release, install-smoke; logic in `scripts/lib/`.
 - `docs/`: public docs. `docs/compatibility.md` is generated.

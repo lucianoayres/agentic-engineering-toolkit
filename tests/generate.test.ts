@@ -73,6 +73,38 @@ test('a listing joins the marketplace with a git URL source, the catalog and the
   void cpSync;
 });
 
+test('an environment listing is set up from its own repository: catalog and README, never the marketplace', async () => {
+  const { mkdirSync, writeFileSync } = await import('node:fs');
+  const { build } = await import('../scripts/build.ts');
+  const { checkRepo } = await import('../scripts/lib/gates.ts');
+  const root = rootWithTool();
+  mkdirSync(join(root, 'listings'));
+  writeFileSync(join(root, 'listings', 'boxed.yaml'), [
+    'slug: boxed', 'name: Boxed agent', 'goal: agent-autonomy', 'type: environment',
+    'job: Runs a coding agent in a container that sees one project and nothing else.', 'agents: [claude-code]',
+    'repo: someone/boxed-agent', 'keywords: [docker]', '',
+  ].join('\n'));
+  assert.deepEqual(checkRepo(root).filter((f) => f.gate === 'schema'), []);
+  build(root);
+  const market = JSON.parse(read(root, '.claude-plugin/marketplace.json'));
+  assert.equal(market.plugins.find((p: { name: string }) => p.name === 'boxed'), undefined);
+  const cat = JSON.parse(read(root, 'catalog.json'));
+  assert.equal(cat.listings[0].type, 'environment');
+  assert.equal(cat.listings[0].install, null);
+  assert.equal(cat.listings[0].url, 'https://github.com/someone/boxed-agent');
+  assert.deepEqual(cat.goals.find((g: { slug: string }) => g.slug === 'agent-autonomy').listings, ['boxed']);
+  assert.match(read(root, 'README.md'), /\| \[Boxed agent\]\(https:\/\/github\.com\/someone\/boxed-agent\) ↗ \| Runs a coding agent .* \| Environment \| Claude Code \|/);
+});
+
+test('environment is a listing type only: a tool in this repo cannot be one', async () => {
+  const { writeFileSync } = await import('node:fs');
+  const { checkRepo } = await import('../scripts/lib/gates.ts');
+  const root = rootWithTool();
+  const yaml = read(root, 'tools/sample-tool/tool.yaml').replace(/^type: .*$/m, 'type: environment');
+  writeFileSync(join(root, 'tools/sample-tool/tool.yaml'), yaml);
+  assert.match(checkRepo(root).map((f) => f.message).join('\n'), /type must be one of/);
+});
+
 test('a listing with a slug used by a tool or a bad repo fails the schema gate', async () => {
   const { mkdirSync, writeFileSync } = await import('node:fs');
   const { checkRepo } = await import('../scripts/lib/gates.ts');

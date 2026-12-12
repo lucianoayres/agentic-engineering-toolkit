@@ -68,10 +68,13 @@ export function catalog(root: string, goalRecs: Rec<Goal>[], toolRecs: Rec<Tool>
       agents: l.agents,
       keywords: l.keywords,
       url: `https://github.com/${l.repo}`,
-      install: installCommands(l.slug),
+      install: isPluginListing(l) ? installCommands(l.slug) : null,
     })),
   };
 }
+
+/** An environment is set up from its own repository, so it never joins the marketplace. */
+const isPluginListing = (l: Listing) => l.type !== 'environment';
 
 export function marketplace(root: string, toolRecs: Rec<Tool>[], listingRecs: Rec<Listing>[] = []) {
   return {
@@ -92,7 +95,7 @@ export function marketplace(root: string, toolRecs: Rec<Tool>[], listingRecs: Re
         license: 'MIT',
       }))
       .concat(
-        sortedListings(listingRecs).map((l) => ({
+        sortedListings(listingRecs).filter(isPluginListing).map((l) => ({
           name: l.slug,
           source: { source: 'url', url: `https://github.com/${l.repo}.git` },
           description: l.job,

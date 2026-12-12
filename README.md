@@ -3,10 +3,10 @@
 Open-source agent tools to level up your engineering organization.
 
 <!-- generated:badges -->
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![CI](https://github.com/lucianoayres/agentic-engineering-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/lucianoayres/agentic-engineering-toolkit/actions/workflows/ci.yml) [![Tools](https://img.shields.io/badge/tools-4-informational.svg)](#tools-by-goal) ![Works with Claude Code and Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-555.svg)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![CI](https://github.com/lucianoayres/agentic-engineering-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/lucianoayres/agentic-engineering-toolkit/actions/workflows/ci.yml) [![Tools](https://img.shields.io/badge/tools-5-informational.svg)](#tools-by-goal) ![Works with Claude Code and Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-555.svg)
 <!-- /generated:badges -->
 
-Each tool does one job for coding agents like Claude Code and Codex: skills, hooks, subagents, local MCP servers, eval kits and CI actions. Every tool installs with one command, runs on your machine or in your own CI, and gives you a first result in minutes.
+Each tool does one job for coding agents like Claude Code and Codex: skills, hooks, subagents, local MCP servers, eval kits and CI actions. Every tool in this repo installs with one command, runs on your machine or in your own CI, and gives you a first result in minutes.
 
 ## Quick start
 
@@ -77,6 +77,7 @@ _How do you safely give coding agents more autonomy?_
 | Tool | What it does | Type | Works with |
 |---|---|---|---|
 | [Agent guardrails](tools/agent-guardrails/) | Lets agents work with more autonomy by stopping secret leaks, force-pushes and destructive commands before they run. | Hooks | Claude Code, Codex |
+| [Claude Code Docker](https://github.com/lucianoayres/claude-code-docker) ↗ | Runs Claude Code in a Docker container with dev tools and Chromium, so agents can work freely on one project and reach nothing else on your machine. | Environment | Claude Code |
 
 ### Show the impact
 

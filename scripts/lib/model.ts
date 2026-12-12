@@ -11,14 +11,17 @@ export const SITE_URL = 'https://lucianoayres.com/tools/';
 export const AUTHOR = { name: 'Luciano Ayres', url: 'https://lucianoayres.com' };
 
 export const TYPES = ['skill', 'hooks', 'subagent', 'plugin', 'mcp', 'eval-kit', 'ci-action'] as const;
+/** Listings only: something set up from its own repository (a container, say), not installed as a plugin. */
+export const LISTING_TYPES = ['skill', 'hooks', 'subagent', 'plugin', 'mcp', 'eval-kit', 'environment'] as const;
 export const AGENTS = ['claude-code', 'codex'] as const;
 export const STATUSES = ['active', 'needs-update', 'superseded'] as const;
 export const PRIORITIES = ['pin', 'normal', 'paused'] as const;
 
 export type ToolType = (typeof TYPES)[number];
+export type ListingType = (typeof LISTING_TYPES)[number];
 export type Agent = (typeof AGENTS)[number];
 
-export const TYPE_LABEL: Record<ToolType, string> = {
+export const TYPE_LABEL: Record<ToolType | ListingType, string> = {
   skill: 'Skill',
   hooks: 'Hooks',
   subagent: 'Subagent',
@@ -26,6 +29,7 @@ export const TYPE_LABEL: Record<ToolType, string> = {
   mcp: 'MCP server',
   'eval-kit': 'Eval kit',
   'ci-action': 'CI action',
+  environment: 'Environment',
 };
 export const AGENT_LABEL: Record<Agent, string> = { 'claude-code': 'Claude Code', codex: 'Codex' };
 
@@ -65,7 +69,7 @@ export type Listing = {
   slug: string;
   name: string;
   goal: string;
-  type: ToolType;
+  type: ListingType;
   job: string;
   agents: Agent[];
   repo: string;
