@@ -1,5 +1,5 @@
 // Creates tools/<slug>/ from templates/<type>/, filling the placeholders.
-import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { TYPES, walk, type ToolType } from './model.ts';
 
@@ -41,6 +41,9 @@ export function scaffold(root: string, input: ScaffoldInput, templatesRoot = roo
       renameSync(join(dest, f), to);
     }
   }
+  // Renaming files leaves their placeholder folders behind, holding only empty folders: remove them.
+  for (const e of readdirSync(dest, { recursive: true, withFileTypes: true }))
+    if (e.isDirectory() && e.name.includes('__SLUG__') && walk(join(e.parentPath, e.name)).length === 0) rmSync(join(e.parentPath, e.name), { recursive: true, force: true });
   for (const f of walk(dest)) {
     const p = join(dest, f);
     writeFileSync(p, fill(readFileSync(p, 'utf8')));

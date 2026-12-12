@@ -55,7 +55,7 @@ All of these must pass:
 ## 5. Three attempts, then park
 
 A failure counts as one attempt: read the error, fix the cause (never weaken, skip or edit a gate, never add `toolkit-scan: allow`), and run all gates again. After the third failed attempt:
-1. `git switch main && git branch -D <branch>` (and `git push origin --delete <branch>` if you pushed it).
+1. `git switch main && git branch -D <branch>` (and `git push origin --delete <branch>` if you pushed it), then `git clean -fdq -- tools/` to drop what the branch left untracked.
 2. `npm run park -- <id> "<one-line reason>"`, `npm run builder:log -- <id> parked <minutes> "<reason>"`.
 3. Commit `Build: park <id>` and push to `main`. `git status --short` must print nothing. Stop.
 

@@ -25,3 +25,14 @@ test('a tool that reaches the network fails its tests', async () => {
   const r = testTool(root, 'sample-tool');
   assert.equal(r.ok, false);
 });
+
+test('scaffolding leaves no placeholder folders behind', async () => {
+  const { readdirSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const { rootWithTool } = await import('./helpers.ts');
+  const root = rootWithTool('skill', 'leftover-check');
+  const all: string[] = [];
+  const visit = (d: string) => { for (const e of readdirSync(d, { withFileTypes: true })) { all.push(e.name); if (e.isDirectory()) visit(join(d, e.name)); } };
+  visit(join(root, 'tools', 'leftover-check'));
+  assert.ok(!all.some((n) => n.includes('__SLUG__')), all.join(', '));
+});

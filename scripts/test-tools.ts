@@ -28,7 +28,8 @@ export function testTool(root: string, slug: string): { ok: boolean; output: str
   const r = spawnSync(cmd[0], cmd.slice(1), {
     cwd: dir,
     encoding: 'utf8',
-    env: { ...env, NODE_OPTIONS: `--import=${preload}`, CLAUDE_PLUGIN_ROOT: dir },
+    // Tests that make throwaway git repositories must not depend on the machine's signing setup.
+    env: { ...env, NODE_OPTIONS: `--import=${preload}`, CLAUDE_PLUGIN_ROOT: dir, GIT_CONFIG_COUNT: '2', GIT_CONFIG_KEY_0: 'commit.gpgsign', GIT_CONFIG_VALUE_0: 'false', GIT_CONFIG_KEY_1: 'tag.gpgsign', GIT_CONFIG_VALUE_1: 'false' },
   });
   return { ok: r.status === 0, output: `${r.stdout ?? ''}${r.stderr ?? ''}` };
 }
