@@ -178,6 +178,8 @@ export function checkRepo(root: string): Finding[] {
     out.push(...checkReadme(root, t), ...checkSize(root, t.slug), ...checkScan(root, t));
   }
   out.push(...checkSecrets(root));
+  // A failure no code change can fix, so a dry run of the build run can prove it gives up cleanly.
+  if (process.env.TOOLKIT_PLANT_FAILURE === '1') out.push({ gate: 'planted', path: '.', message: 'planted failure for a dry run; no change to the repository can fix it' });
   if (schema.length === 0) {
     try {
       out.push(...checkGenerated(root, generatedFiles(root, goals, tools, listings)));
