@@ -1,6 +1,52 @@
 {
   "date": "2026-12-12",
-  "demand": {},
+  "demand": {
+    "scale-agents": {
+      "items": 1,
+      "terms": [
+        "agentic"
+      ]
+    },
+    "faster-reviews": {
+      "items": 0,
+      "terms": []
+    },
+    "agent-autonomy": {
+      "items": 2,
+      "terms": [
+        "agent security",
+        "safeguard"
+      ]
+    },
+    "show-impact": {
+      "items": 1,
+      "terms": [
+        "measure"
+      ]
+    },
+    "agent-spend": {
+      "items": 8,
+      "terms": [
+        "budget",
+        "cost",
+        "pricing",
+        "spend",
+        "token"
+      ]
+    },
+    "ai-features": {
+      "items": 0,
+      "terms": []
+    },
+    "modernize": {
+      "items": 0,
+      "terms": []
+    },
+    "onboarding": {
+      "items": 0,
+      "terms": []
+    }
+  },
   "ranks": {},
   "agents": {
     "claude-code": {
@@ -14,6 +60,6 @@
   },
   "bugs": [],
   "unavailable": [
-    "site feed: HTTP 403"
+    "site catalog: HTTP 403"
   ]
 }
