@@ -101,3 +101,19 @@ test('the catalog carries each tool\'s short answer and README sections, with li
   assert.match(t.readme.configuration, /\(https:\/\/lucianoayres\.com\/\)/);
   assert.doesNotMatch(t.readme.use, /^## /m);
 });
+
+test('a tool that needs an update or is superseded gets a status note in its README, kept in step by npm run build', async () => {
+  const { toolReadme } = await import('../scripts/lib/generate.ts');
+  const readme = '# Sample\n\nJob.\n\nShort answer.\n\n## Example output\n\nOut.\n';
+  const names = new Map([['new-tool', 'New tool']]);
+  const t = { slug: 'sample', name: 'Sample', version: '1.2.0', status: 'active' } as never;
+  assert.equal(toolReadme(readme, t, names), readme);
+  const needs = toolReadme(readme, { ...(t as object), status: 'needs-update' } as never, names);
+  assert.match(needs, /Short answer\.\n\n<!-- generated:status -->\n> \*\*Needs update\.\*\* .+1\.2\.0.+\n<!-- \/generated:status -->\n\n## Example output/);
+  const sup = toolReadme(needs, { ...(t as object), status: 'superseded', superseded_by: 'new-tool' } as never, names);
+  assert.match(sup, /\*\*Superseded\.\*\* Use \[New tool\]\(\.\.\/new-tool\/\) instead/);
+  assert.equal((sup.match(/<!-- generated:status -->/g) ?? []).length, 1);
+  assert.match(toolReadme(readme, { ...(t as object), status: 'superseded', superseded_by: 'native: Claude Code sandboxing' } as never, names), /Claude Code sandboxing now does this job/);
+  // Back to active: the note goes away.
+  assert.equal(toolReadme(sup, t, names), readme);
+});

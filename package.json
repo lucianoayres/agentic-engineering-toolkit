@@ -18,7 +18,8 @@
     "backlog": "node scripts/backlog.ts",
     "park": "node scripts/park.ts",
     "builder:guard": "node scripts/builder-guard.ts",
-    "builder:log": "node scripts/builder-guard.ts log"
+    "builder:log": "node scripts/builder-guard.ts log",
+    "upkeep": "node scripts/upkeep.ts"
   },
   "devDependencies": {
     "yaml": "2.9.1"

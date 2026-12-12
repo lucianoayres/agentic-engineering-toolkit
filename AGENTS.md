@@ -17,6 +17,7 @@ node scripts/release.ts --dry-run        # list releases that would be created
 npm run signals     # refresh .toolkit/signals.json (site demand, popularity ranks, agent releases, bug reports)
 npm run backlog     # the ranked backlog with a reason per item (--json for the builder)
 npm run park -- <id> "<reason>"          # set a backlog item aside for 28 days
+npm run upkeep [-- --write]              # monthly checks: tests, install smoke, links, model IDs, bug reports
 ```
 
 Node 22.18 or later; scripts run `.ts` directly (local imports need the `.ts` extension).

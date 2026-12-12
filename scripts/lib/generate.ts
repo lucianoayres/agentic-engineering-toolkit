@@ -205,6 +205,29 @@ export function compatibility(toolRecs: Rec<Tool>[]): string {
   return [...head, '| Tool | Version | Claude Code | Codex | Last verified | Status |', '|---|---|---|---|---|---|', ...rows, ''].join('\n');
 }
 
+const STATUS_OPEN = '<!-- generated:status -->';
+const STATUS_CLOSE = '<!-- /generated:status -->';
+
+/** A tool README with its status note (Needs update, Superseded) before the first section, or none when active. */
+export function toolReadme(readme: string, t: Pick<Tool, 'slug' | 'version' | 'status' | 'superseded_by'>, names: Map<string, string>): string {
+  const a = readme.indexOf(STATUS_OPEN);
+  const b = readme.indexOf(STATUS_CLOSE);
+  let out = a !== -1 && b > a ? readme.slice(0, a) + readme.slice(b + STATUS_CLOSE.length).replace(/^\n+/, '') : readme;
+  let note = '';
+  if (t.status === 'needs-update') note = `> **Needs update.** This version (${t.version}) failed its latest check against the newest Claude Code or Codex. It still installs; an update will follow.`;
+  if (t.status === 'superseded') {
+    const by = t.superseded_by ?? '';
+    note = by.startsWith('native:')
+      ? `> **Superseded.** ${by.replace(/^native:\s*/, '')} now does this job. Version ${t.version} still installs and works.`
+      : `> **Superseded.** Use [${names.get(by) ?? by}](../${by}/) instead. Version ${t.version} still installs and works.`;
+  }
+  if (!note) return out;
+  const h2 = out.search(/^## /m);
+  const at = h2 === -1 ? out.length : h2;
+  out = `${out.slice(0, at)}${STATUS_OPEN}\n${note}\n${STATUS_CLOSE}\n\n${out.slice(at)}`;
+  return out;
+}
+
 /** Every generated file: repo-relative path → expected content. */
 export function generatedFiles(root: string, goals: Rec<Goal>[], tools: Rec<Tool>[], listings: Rec<Listing>[] = []): Map<string, string> {
   const files = new Map<string, string>();
@@ -214,6 +237,15 @@ export function generatedFiles(root: string, goals: Rec<Goal>[], tools: Rec<Tool
     if (hasPluginComponents(root, t.slug)) files.set(`tools/${t.slug}/.claude-plugin/plugin.json`, json(pluginJson(t)));
   }
   files.set('docs/compatibility.md', compatibility(tools));
+  const names = new Map(sortedTools(tools).map((t) => [t.slug, t.name]));
+  for (const t of sortedTools(tools)) {
+    const path = join(root, 'tools', t.slug, 'README.md');
+    if (existsSync(path)) {
+      const readme = readFileSync(path, 'utf8');
+      const want = toolReadme(readme, t, names);
+      if (want !== readme) files.set(`tools/${t.slug}/README.md`, want);
+    }
+  }
   const readmePath = join(root, 'README.md');
   if (existsSync(readmePath)) files.set('README.md', fillReadme(readFileSync(readmePath, 'utf8'), readmeSections(goals, tools, listings)));
   return files;
