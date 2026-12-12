@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { generatedFiles } from './generate.ts';
-import { fileSize, loadGoals, loadTools, walk, type Rec, type Tool } from './model.ts';
+import { fileSize, loadGoals, loadListings, loadTools, walk, type Rec, type Tool } from './model.ts';
 import { checkSchema, type Finding } from './schema.ts';
 
 export type { Finding };
@@ -168,7 +168,8 @@ export function checkGenerated(root: string, files: Map<string, string>): Findin
 export function checkRepo(root: string): Finding[] {
   const goals = loadGoals(root);
   const tools = loadTools(root);
-  const schema = checkSchema(root, goals, tools);
+  const listings = loadListings(root);
+  const schema = checkSchema(root, goals, tools, listings);
   const out: Finding[] = [...schema];
   for (const t of tools) {
     if (t.error) continue;
@@ -177,7 +178,7 @@ export function checkRepo(root: string): Finding[] {
   out.push(...checkSecrets(root));
   if (schema.length === 0) {
     try {
-      out.push(...checkGenerated(root, generatedFiles(root, goals, tools)));
+      out.push(...checkGenerated(root, generatedFiles(root, goals, tools, listings)));
     } catch (e) {
       out.push({ gate: 'generated', path: 'README.md', message: (e as Error).message });
     }

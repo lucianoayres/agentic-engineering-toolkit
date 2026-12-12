@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   AGENTS, PRIORITIES, STATUSES, TYPES, hasPluginComponents,
-  type Goal, type Rec, type Tool,
+  type Goal, type Listing, type Rec, type Tool,
 } from './model.ts';
 
 export type Finding = { gate: string; path: string; message: string };
@@ -88,7 +88,29 @@ export function validateTool(root: string, rec: Rec<Tool>, goalSlugs: Set<string
   return out;
 }
 
-export function checkSchema(root: string, goals: Rec<Goal>[], tools: Rec<Tool>[]): Finding[] {
+const LISTING_KEYS = ['slug', 'name', 'goal', 'type', 'job', 'agents', 'repo', 'keywords'];
+
+export function validateListing(rec: Rec<Listing>, goalSlugs: Set<string>, toolSlugs: Set<string>): Finding[] {
+  const out: Finding[] = [];
+  const bad = (message: string) => out.push({ gate: 'schema', path: rec.file, message });
+  if (rec.error) return [{ gate: 'schema', path: rec.file, message: rec.error }];
+  const l = rec.data;
+  for (const k of Object.keys(l)) if (!LISTING_KEYS.includes(k)) bad(`unknown key "${k}"`);
+  if (l.slug !== rec.slug) bad(`slug must match the file name ("${rec.slug}")`);
+  if (!SLUG.test(rec.slug)) bad('file name must be a kebab-case slug');
+  if (goalSlugs.has(rec.slug) || toolSlugs.has(rec.slug)) bad(`slug "${rec.slug}" is already used by a goal or a tool`);
+  if (!isStr(l.name) || l.name.length < 3 || l.name.length > 40) bad('name is required, 3–40 characters');
+  if (!isStr(l.goal) || !goalSlugs.has(l.goal)) bad(`goal must be one of the goals in goals/ (got "${String(l.goal)}")`);
+  if (!TYPES.includes(l.type as never) || l.type === 'ci-action') bad('type must be a plugin type (not ci-action)');
+  if (!isStr(l.job) || l.job.length < 40 || l.job.length > 160 || !l.job.endsWith('.') || /\n/.test(l.job))
+    bad('job is required: one sentence, 40–160 characters, ending with a period');
+  if (!Array.isArray(l.agents) || l.agents.length === 0 || !l.agents.every((a) => AGENTS.includes(a as never))) bad(`agents must list ${AGENTS.join(' and/or ')}`);
+  if (!isStr(l.repo) || !/^[\w.-]+\/[\w.-]+$/.test(l.repo)) bad('repo must be a public GitHub repository, as owner/name');
+  if (!isStrList(l.keywords) || l.keywords.length < 1 || l.keywords.length > 10) bad('keywords must list 1–10 keywords');
+  return out;
+}
+
+export function checkSchema(root: string, goals: Rec<Goal>[], tools: Rec<Tool>[], listings: Rec<Listing>[] = []): Finding[] {
   const out: Finding[] = [];
   const goalSlugs = new Set(goals.map((g) => g.slug));
   const toolSlugs = new Set(tools.map((t) => t.slug));
@@ -97,10 +119,11 @@ export function checkSchema(root: string, goals: Rec<Goal>[], tools: Rec<Tool>[]
   const orders = goals.map((g) => g.data.order).filter((o) => o !== undefined);
   if (new Set(orders).size !== orders.length) out.push({ gate: 'schema', path: 'goals/', message: 'goal order values must be unique' });
   for (const t of tools) out.push(...validateTool(root, t, goalSlugs, toolSlugs));
+  for (const l of listings) out.push(...validateListing(l, goalSlugs, toolSlugs));
   const starters = tools.filter((t) => t.data.start_here === true);
   if (starters.length > MAX_START_HERE)
     out.push({ gate: 'schema', path: 'tools/', message: `at most ${MAX_START_HERE} tools can be start_here (found ${starters.length})` });
-  const names = tools.map((t) => String(t.data.name ?? '').toLowerCase());
+  const names = [...tools, ...listings].map((t) => String(t.data.name ?? '').toLowerCase());
   if (new Set(names).size !== names.length) out.push({ gate: 'schema', path: 'tools/', message: 'tool names must be unique' });
   return out;
 }

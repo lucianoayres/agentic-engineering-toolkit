@@ -3,7 +3,7 @@
 Open-source agent tools to level up your engineering organization.
 
 <!-- generated:badges -->
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![CI](https://github.com/lucianoayres/agentic-engineering-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/lucianoayres/agentic-engineering-toolkit/actions/workflows/ci.yml) [![Tools](https://img.shields.io/badge/tools-2-informational.svg)](#tools-by-goal) ![Works with Claude Code and Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-555.svg)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![CI](https://github.com/lucianoayres/agentic-engineering-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/lucianoayres/agentic-engineering-toolkit/actions/workflows/ci.yml) [![Tools](https://img.shields.io/badge/tools-4-informational.svg)](#tools-by-goal) ![Works with Claude Code and Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-555.svg)
 <!-- /generated:badges -->
 
 Each tool does one job for coding agents like Claude Code and Codex: skills, hooks, subagents, local MCP servers, eval kits and CI actions. Every tool installs with one command, runs on your machine or in your own CI, and gives you a first result in minutes.
@@ -33,6 +33,14 @@ New here? [Getting started](docs/getting-started.md) takes five minutes.
 ## Start here
 
 <!-- generated:start-here -->
+### [Repo readiness audit](tools/repo-readiness-audit/)
+
+Scores a repo for agent readiness and writes the AGENTS.md it is missing.
+
+```sh
+claude plugin install repo-readiness-audit@agentic-engineering-toolkit
+```
+
 ### [Agent guardrails](tools/agent-guardrails/)
 
 Lets agents work with more autonomy by stopping secret leaks, force-pushes and destructive commands before they run.
@@ -41,12 +49,12 @@ Lets agents work with more autonomy by stopping secret leaks, force-pushes and d
 claude plugin install agent-guardrails@agentic-engineering-toolkit
 ```
 
-### [Repo readiness audit](tools/repo-readiness-audit/)
+### [Adoption impact report](tools/adoption-impact-report/)
 
-Scores a repo for agent readiness and writes the AGENTS.md it is missing.
+Reads git and pull request history and reports cycle time, rework and reverts before and after AI adoption.
 
 ```sh
-claude plugin install repo-readiness-audit@agentic-engineering-toolkit
+claude plugin install adoption-impact-report@agentic-engineering-toolkit
 ```
 <!-- /generated:start-here -->
 
@@ -59,6 +67,7 @@ _How do you get every team getting the most out of coding agents?_
 
 | Tool | What it does | Type | Works with |
 |---|---|---|---|
+| [henshin](https://github.com/lucianoayres/henshin-harness) ↗ | An evolving agent harness: research-backed guidance, a teammate that pushes back, hooks for the basics, and retros that improve it. | Plugin | Claude Code, Codex |
 | [Repo readiness audit](tools/repo-readiness-audit/) | Scores a repo for agent readiness and writes the AGENTS.md it is missing. | Skill | Claude Code, Codex |
 
 ### Give agents more autonomy, safely
@@ -68,6 +77,14 @@ _How do you safely give coding agents more autonomy?_
 | Tool | What it does | Type | Works with |
 |---|---|---|---|
 | [Agent guardrails](tools/agent-guardrails/) | Lets agents work with more autonomy by stopping secret leaks, force-pushes and destructive commands before they run. | Hooks | Claude Code, Codex |
+
+### Show the impact
+
+_How much faster are your teams delivering with AI?_
+
+| Tool | What it does | Type | Works with |
+|---|---|---|---|
+| [Adoption impact report](tools/adoption-impact-report/) | Reads git and pull request history and reports cycle time, rework and reverts before and after AI adoption. | Skill | Claude Code, Codex |
 <!-- /generated:catalog -->
 
 ## Why you can run these at work

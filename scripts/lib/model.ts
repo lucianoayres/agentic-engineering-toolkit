@@ -58,6 +58,18 @@ export type Tool = {
   keywords: string[];
 };
 
+/** A tool that lives in its own repository and is listed in this marketplace. */
+export type Listing = {
+  slug: string;
+  name: string;
+  goal: string;
+  type: ToolType;
+  job: string;
+  agents: Agent[];
+  repo: string;
+  keywords: string[];
+};
+
 /** A file as loaded: its parsed data, path relative to the repo root, and slug from its name. */
 export type Rec<T> = { slug: string; file: string; data: Partial<T> & Record<string, unknown>; error?: string };
 
@@ -81,6 +93,22 @@ export function loadGoals(root: string): Rec<Goal>[] {
       const { data, error } = readYaml(join(dir, f));
       return { slug: f.replace(/\.yaml$/, ''), file: `goals/${f}`, data, error };
     });
+}
+
+export function loadListings(root: string): Rec<Listing>[] {
+  const dir = join(root, 'listings');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.yaml'))
+    .sort()
+    .map((f) => {
+      const { data, error } = readYaml(join(dir, f));
+      return { slug: f.replace(/\.yaml$/, ''), file: `listings/${f}`, data, error };
+    });
+}
+
+export function sortedListings(recs: Rec<Listing>[]): Listing[] {
+  return recs.map((r) => r.data as Listing).sort((a, b) => a.name.localeCompare(b.name));
 }
 
 export function toolDirs(root: string): string[] {

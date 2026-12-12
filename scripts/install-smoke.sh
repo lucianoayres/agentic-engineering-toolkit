@@ -8,7 +8,7 @@ MARKET=agentic-engineering-toolkit
 TMP="$(mktemp -d "${HOME}/.cache/toolkit-smoke.XXXXXX" 2>/dev/null || mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 mapfile -t PLUGINS < <(node -e 'const m=require(process.argv[1]);for(const p of m.plugins)console.log(p.name)' "$ROOT/.claude-plugin/marketplace.json")
-mapfile -t CODEX < <(node -e 'const c=require(process.argv[1]);for(const t of c.tools)if(t.install&&t.agents.includes("codex"))console.log(t.slug)' "$ROOT/catalog.json")
+mapfile -t CODEX < <(node -e 'const c=require(process.argv[1]);for(const t of [...c.tools,...(c.listings??[])])if(t.install&&t.agents.includes("codex"))console.log(t.slug)' "$ROOT/catalog.json")
 fail=0
 
 if command -v claude >/dev/null; then

@@ -1,0 +1,9 @@
+slug: henshin
+name: henshin
+goal: scale-agents
+type: plugin
+job: >-
+  An evolving agent harness: research-backed guidance, a teammate that pushes back, hooks for the basics, and retros that improve it.
+agents: [claude-code, codex]
+repo: lucianoayres/henshin-harness
+keywords: [harness, tdd, code-review, retrospectives, evals]

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "adoption-impact-report",
+  "version": "1.0.0",
+  "description": "Reads git and pull request history and reports cycle time, rework and reverts before and after AI adoption.",
+  "author": {
+    "name": "Luciano Ayres",
+    "url": "https://lucianoayres.com"
+  },
+  "homepage": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/adoption-impact-report",
+  "repository": "https://github.com/lucianoayres/agentic-engineering-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "metrics",
+    "git",
+    "cycle-time",
+    "productivity",
+    "impact",
+    "dora"
+  ]
+}

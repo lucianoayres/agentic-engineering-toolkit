@@ -13,6 +13,9 @@
       "reading": [],
       "tools": [
         "repo-readiness-audit"
+      ],
+      "listings": [
+        "henshin"
       ]
     },
     {
@@ -23,7 +26,8 @@
       "reading": [
         "/ai-brief/cases/airbnb-test-migration/"
       ],
-      "tools": []
+      "tools": [],
+      "listings": []
     },
     {
       "slug": "agent-autonomy",
@@ -35,7 +39,8 @@
       ],
       "tools": [
         "agent-guardrails"
-      ]
+      ],
+      "listings": []
     },
     {
       "slug": "show-impact",
@@ -45,7 +50,10 @@
       "reading": [
         "/notes/listen-to-your-engineers-before-measuring-ai/"
       ],
-      "tools": []
+      "tools": [
+        "adoption-impact-report"
+      ],
+      "listings": []
     },
     {
       "slug": "agent-spend",
@@ -53,7 +61,8 @@
       "question": "Where does your agent spend create the most value?",
       "answer": "See usage by repository, team and kind of task, using the session logs your agents already keep on each machine. Put budgets and model choices where they matter, keep the most capable models for the work that needs them, and move spend toward the tasks that pay back the most for your teams.",
       "reading": [],
-      "tools": []
+      "tools": [],
+      "listings": []
     },
     {
       "slug": "ai-features",
@@ -63,7 +72,8 @@
       "reading": [
         "/notes/how-to-know-your-ai-product-works/"
       ],
-      "tools": []
+      "tools": [],
+      "listings": []
     },
     {
       "slug": "modernize",
@@ -73,7 +83,8 @@
       "reading": [
         "/ai-brief/cases/airbnb-test-migration/"
       ],
-      "tools": []
+      "tools": [],
+      "listings": []
     },
     {
       "slug": "onboarding",
@@ -81,10 +92,50 @@
       "question": "How do new engineers become productive in a codebase in days?",
       "answer": "Generate an onboarding guide from the code itself: the architecture, the important paths, how to run and test everything, and where the tricky parts are. Keep it current with a check that flags documentation that drifts from the code, so new engineers, and the agents working beside them, always start from an accurate picture.",
       "reading": [],
-      "tools": []
+      "tools": [],
+      "listings": []
     }
   ],
   "tools": [
+    {
+      "slug": "adoption-impact-report",
+      "name": "Adoption impact report",
+      "goal": "show-impact",
+      "type": "skill",
+      "job": "Reads git and pull request history and reports cycle time, rework and reverts before and after AI adoption.",
+      "agents": [
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "verified": "2026-12-11",
+      "status": "active",
+      "start_here": true,
+      "requires": [
+        "node>=20",
+        "git"
+      ],
+      "network": "Only with --github: the GitHub CLI, already logged in, fetches merged pull request dates from your repository. Without it, nothing leaves your machine.",
+      "reads": [
+        "the repository's git history (commit dates, authors, messages, co-author trailers, changed files and line counts)",
+        "with --github only, merged pull request dates from GitHub"
+      ],
+      "keywords": [
+        "metrics",
+        "git",
+        "cycle-time",
+        "productivity",
+        "impact",
+        "dora"
+      ],
+      "path": "tools/adoption-impact-report",
+      "url": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/adoption-impact-report",
+      "release_tag": "adoption-impact-report--v1.0.0",
+      "install": {
+        "claude_code": "claude plugin install adoption-impact-report@agentic-engineering-toolkit",
+        "codex": "codex plugin add adoption-impact-report@agentic-engineering-toolkit"
+      }
+    },
     {
       "slug": "agent-guardrails",
       "name": "Agent guardrails",
@@ -160,6 +211,31 @@
       "install": {
         "claude_code": "claude plugin install repo-readiness-audit@agentic-engineering-toolkit",
         "codex": "codex plugin add repo-readiness-audit@agentic-engineering-toolkit"
+      }
+    }
+  ],
+  "listings": [
+    {
+      "slug": "henshin",
+      "name": "henshin",
+      "goal": "scale-agents",
+      "type": "plugin",
+      "job": "An evolving agent harness: research-backed guidance, a teammate that pushes back, hooks for the basics, and retros that improve it.",
+      "agents": [
+        "claude-code",
+        "codex"
+      ],
+      "keywords": [
+        "harness",
+        "tdd",
+        "code-review",
+        "retrospectives",
+        "evals"
+      ],
+      "url": "https://github.com/lucianoayres/henshin-harness",
+      "install": {
+        "claude_code": "claude plugin install henshin@agentic-engineering-toolkit",
+        "codex": "codex plugin add henshin@agentic-engineering-toolkit"
       }
     }
   ]

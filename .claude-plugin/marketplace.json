@@ -8,6 +8,23 @@
   },
   "plugins": [
     {
+      "name": "adoption-impact-report",
+      "source": "./tools/adoption-impact-report",
+      "description": "Reads git and pull request history and reports cycle time, rework and reverts before and after AI adoption.",
+      "version": "1.0.0",
+      "category": "show-impact",
+      "keywords": [
+        "metrics",
+        "git",
+        "cycle-time",
+        "productivity",
+        "impact",
+        "dora"
+      ],
+      "homepage": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/adoption-impact-report",
+      "license": "MIT"
+    },
+    {
       "name": "agent-guardrails",
       "source": "./tools/agent-guardrails",
       "description": "Lets agents work with more autonomy by stopping secret leaks, force-pushes and destructive commands before they run.",
@@ -39,6 +56,23 @@
       ],
       "homepage": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/repo-readiness-audit",
       "license": "MIT"
+    },
+    {
+      "name": "henshin",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/lucianoayres/henshin-harness.git"
+      },
+      "description": "An evolving agent harness: research-backed guidance, a teammate that pushes back, hooks for the basics, and retros that improve it.",
+      "category": "scale-agents",
+      "keywords": [
+        "harness",
+        "tdd",
+        "code-review",
+        "retrospectives",
+        "evals"
+      ],
+      "homepage": "https://github.com/lucianoayres/henshin-harness"
     }
   ]
 }
