@@ -23,6 +23,22 @@
       ],
       "homepage": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/agent-guardrails",
       "license": "MIT"
+    },
+    {
+      "name": "repo-readiness-audit",
+      "source": "./tools/repo-readiness-audit",
+      "description": "Scores a repo for agent readiness and writes the AGENTS.md it is missing.",
+      "version": "1.0.0",
+      "category": "scale-agents",
+      "keywords": [
+        "agents-md",
+        "onboarding",
+        "repository",
+        "audit",
+        "claude-md"
+      ],
+      "homepage": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/repo-readiness-audit",
+      "license": "MIT"
     }
   ]
 }

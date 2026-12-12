@@ -1,0 +1,18 @@
+slug: repo-readiness-audit
+name: Repo readiness audit
+goal: scale-agents
+type: skill
+job: >-
+  Scores a repo for agent readiness and writes the AGENTS.md it is missing.
+agents: [claude-code, codex]
+version: 1.0.0
+verified: 2026-12-11
+status: active
+start_here: true
+requires: [node>=20]
+network: none
+reads:
+  - file names in the repository (git ls-files, or the folder tree outside git)
+  - manifests and config files (package.json, pyproject.toml, Makefile, .gitignore, CI files)
+  - README and agent instruction files (AGENTS.md, CLAUDE.md)
+keywords: [agents-md, onboarding, repository, audit, claude-md]

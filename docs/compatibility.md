@@ -7,3 +7,4 @@ Every tool is re-verified monthly: its tests run against the latest Claude Code 
 | Tool | Version | Claude Code | Codex | Last verified | Status |
 |---|---|---|---|---|---|
 | [Agent guardrails](../tools/agent-guardrails/) | 1.0.0 | Yes | Yes | 2026-12-11 | active |
+| [Repo readiness audit](../tools/repo-readiness-audit/) | 1.0.0 | Yes | Yes | 2026-12-11 | active |

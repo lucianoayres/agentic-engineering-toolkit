@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "repo-readiness-audit",
+  "version": "1.0.0",
+  "description": "Scores a repo for agent readiness and writes the AGENTS.md it is missing.",
+  "author": {
+    "name": "Luciano Ayres",
+    "url": "https://lucianoayres.com"
+  },
+  "homepage": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/repo-readiness-audit",
+  "repository": "https://github.com/lucianoayres/agentic-engineering-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "agents-md",
+    "onboarding",
+    "repository",
+    "audit",
+    "claude-md"
+  ]
+}

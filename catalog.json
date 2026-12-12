@@ -11,7 +11,9 @@
       "question": "How do you get every team getting the most out of coding agents?",
       "answer": "Start with the repositories. Give each one a short agent brief, the commands agents need and the rules they follow, so agents start every task with the right context. Then roll out one shared setup of skills, hooks and settings, so every team begins from the same strong baseline and improvements reach everyone at once.",
       "reading": [],
-      "tools": []
+      "tools": [
+        "repo-readiness-audit"
+      ]
     },
     {
       "slug": "faster-reviews",
@@ -120,6 +122,44 @@
       "install": {
         "claude_code": "claude plugin install agent-guardrails@agentic-engineering-toolkit",
         "codex": "codex plugin add agent-guardrails@agentic-engineering-toolkit"
+      }
+    },
+    {
+      "slug": "repo-readiness-audit",
+      "name": "Repo readiness audit",
+      "goal": "scale-agents",
+      "type": "skill",
+      "job": "Scores a repo for agent readiness and writes the AGENTS.md it is missing.",
+      "agents": [
+        "claude-code",
+        "codex"
+      ],
+      "version": "1.0.0",
+      "verified": "2026-12-11",
+      "status": "active",
+      "start_here": true,
+      "requires": [
+        "node>=20"
+      ],
+      "network": "none",
+      "reads": [
+        "file names in the repository (git ls-files, or the folder tree outside git)",
+        "manifests and config files (package.json, pyproject.toml, Makefile, .gitignore, CI files)",
+        "README and agent instruction files (AGENTS.md, CLAUDE.md)"
+      ],
+      "keywords": [
+        "agents-md",
+        "onboarding",
+        "repository",
+        "audit",
+        "claude-md"
+      ],
+      "path": "tools/repo-readiness-audit",
+      "url": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/repo-readiness-audit",
+      "release_tag": "repo-readiness-audit--v1.0.0",
+      "install": {
+        "claude_code": "claude plugin install repo-readiness-audit@agentic-engineering-toolkit",
+        "codex": "codex plugin add repo-readiness-audit@agentic-engineering-toolkit"
       }
     }
   ]
