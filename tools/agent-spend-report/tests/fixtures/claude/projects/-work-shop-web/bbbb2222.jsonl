@@ -1,0 +1,3 @@
+{"sessionId":"bbbb2222","cwd":"/work/shop-web","gitBranch":"main","version":"2.1.0","userType":"external","type":"user","timestamp":"2026-12-10T14:00:00.000Z","isSidechain":false,"message":{"role":"user","content":"Add a dark mode toggle to the settings page"}}
+{"sessionId":"bbbb2222","cwd":"/work/shop-web","gitBranch":"main","version":"2.1.0","userType":"external","type":"assistant","timestamp":"2026-12-10T14:00:20.000Z","isSidechain":false,"requestId":"req_4","message":{"id":"msg_4","model":"claude-sonnet-test","role":"assistant","type":"message","content":[{"type":"text","text":"ok"}],"usage":{"input_tokens":20,"cache_creation_input_tokens":4000,"cache_read_input_tokens":30000,"output_tokens":1000}}}
+not json at all

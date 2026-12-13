@@ -1,0 +1,16 @@
+slug: agent-spend-report
+name: >-
+  Agent spend report
+goal: agent-spend
+type: skill
+job: >-
+  Breaks agent usage down by repo and task from local session logs, with a budget warning.
+agents: [claude-code, codex]
+version: 0.1.0
+verified: 2026-12-13
+status: active
+start_here: false
+requires: [node>=20]
+network: none
+reads: [file names in the current repository]
+keywords: [repository, report]

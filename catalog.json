@@ -63,7 +63,9 @@
       "question": "Where does your agent spend create the most value?",
       "answer": "See usage by repository, team and kind of task, using the session logs your agents already keep on each machine. Put budgets and model choices where they matter, keep the most capable models for the work that needs them, and move spend toward the tasks that pay back the most for your teams.",
       "reading": [],
-      "tools": [],
+      "tools": [
+        "agent-spend-report"
+      ],
       "listings": []
     },
     {
@@ -191,6 +193,47 @@
         "configuration": "Add `.agent-guardrails.json` at the root of a repository. Every key is optional:\n\n```json\n{\n  \"off\": [\"discard-uncommitted\"],\n  \"protected_branches\": [\"main\", \"master\", \"release/*\"],\n  \"rules\": [\n    {\n      \"id\": \"prod-db\",\n      \"pattern\": \"psql .*prod\",\n      \"reason\": \"Never connect to the production database from an agent session.\"\n    }\n  ]\n}\n```\n\n| Key | Default | Meaning |\n|---|---|---|\n| `off` | `[]` | Rule ids to turn off. `self-protect` can't be turned off. |\n| `protected_branches` | `[\"main\", \"master\"]` | Branch names or globs (`release/*`) that are never force-pushed or deleted. |\n| `rules` | `[]` | Your own rules: an `id`, a regular expression `pattern` matched against the whole command, a `reason` shown to the agent, and optional `\"ignore_case\": true`. |\n\nA file with a mistake in it (an unknown key, a bad pattern) is ignored with a warning, and the defaults apply. A typo never turns the guardrails off.",
         "rolling_out": "1. Enable the plugin for everyone in your shared Claude Code settings, and add it to your Codex setup. See [rolling out to your organization](https://github.com/lucianoayres/agentic-engineering-toolkit/blob/main/docs/rolling-out.md).\n2. Commit a `.agent-guardrails.json` to each repository with its protected branches and any team rules, so the rules are reviewed like code.\n3. Start with every rule on. Turn a rule off in a repository only when it gets in the way of real work there.",
         "limits": "- It isn't a sandbox. It recognizes risky commands by their text, so a determined workaround (a script file that deletes things, for example) can get past it. Pair it with your agent's permission settings and sandbox.\n- It doesn't check commands you run yourself, only the agent's actions.\n- It doesn't log or send anything. Each check runs locally in a few milliseconds."
+      }
+    },
+    {
+      "slug": "agent-spend-report",
+      "name": "Agent spend report",
+      "goal": "agent-spend",
+      "type": "skill",
+      "job": "Breaks agent usage down by repo and task from local session logs, with a budget warning.",
+      "agents": [
+        "claude-code",
+        "codex"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-13",
+      "status": "active",
+      "start_here": false,
+      "requires": [
+        "node>=20"
+      ],
+      "network": "none",
+      "reads": [
+        "file names in the current repository"
+      ],
+      "keywords": [
+        "repository",
+        "report"
+      ],
+      "path": "tools/agent-spend-report",
+      "url": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/agent-spend-report",
+      "release_tag": "agent-spend-report--v0.1.0",
+      "install": {
+        "claude_code": "claude plugin install agent-spend-report@agentic-engineering-toolkit",
+        "codex": "codex plugin add agent-spend-report@agentic-engineering-toolkit"
+      },
+      "answer": "What this tool gives your team, in two or three sentences: the problem it removes, what it does about it, and what changes once it is installed. This paragraph is the short answer on the tool page, so keep it between forty and eighty words and write it for an engineering leader.",
+      "readme": {
+        "example_output": "```text\n| Extension | Files |\n|---|---|\n| .ts | 412 |\n| .md | 37 |\n| .json | 12 |\n```",
+        "use": "1. Open your agent in the repository.\n2. Ask: \"Use agent-spend-report to map this repo.\"\n3. Read the table and the agent's two-line summary.",
+        "configuration": "None. The skill skips `.git`, `node_modules`, `dist`, `build`, `.venv` and `vendor`.",
+        "rolling_out": "Add the marketplace and the plugin to your shared agent settings, so everyone gets the same version. See [rolling out to your organization](https://github.com/lucianoayres/agentic-engineering-toolkit/blob/main/docs/rolling-out.md).",
+        "limits": "- It doesn't read file contents, only names.\n- It doesn't change files or send anything anywhere."
       }
     },
     {

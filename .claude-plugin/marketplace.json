@@ -42,6 +42,19 @@
       "license": "MIT"
     },
     {
+      "name": "agent-spend-report",
+      "source": "./tools/agent-spend-report",
+      "description": "Breaks agent usage down by repo and task from local session logs, with a budget warning.",
+      "version": "0.1.0",
+      "category": "agent-spend",
+      "keywords": [
+        "repository",
+        "report"
+      ],
+      "homepage": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/agent-spend-report",
+      "license": "MIT"
+    },
+    {
       "name": "repo-readiness-audit",
       "source": "./tools/repo-readiness-audit",
       "description": "Scores a repo for agent readiness and writes the AGENTS.md it is missing.",

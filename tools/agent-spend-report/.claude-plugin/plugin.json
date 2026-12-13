@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "agent-spend-report",
+  "version": "0.1.0",
+  "description": "Breaks agent usage down by repo and task from local session logs, with a budget warning.",
+  "author": {
+    "name": "Luciano Ayres",
+    "url": "https://lucianoayres.com"
+  },
+  "homepage": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/agent-spend-report",
+  "repository": "https://github.com/lucianoayres/agentic-engineering-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "repository",
+    "report"
+  ]
+}
