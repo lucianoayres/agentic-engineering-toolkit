@@ -11,7 +11,12 @@
   "repository": "https://github.com/lucianoayres/agentic-engineering-toolkit",
   "license": "MIT",
   "keywords": [
-    "repository",
-    "report"
+    "tokens",
+    "cost",
+    "spend",
+    "budget",
+    "usage",
+    "claude-code",
+    "codex"
   ]
 }

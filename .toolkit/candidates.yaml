@@ -19,11 +19,6 @@
   goal: ai-features
   type: eval-kit
   job: Runs your AI feature's eval suite against a new model and reports what got better or worse.
-- slug: agent-spend-report
-  name: Agent spend report
-  goal: agent-spend
-  type: skill
-  job: Breaks agent usage down by repo and task from local session logs, with a budget warning.
 - slug: migration-planner
   name: Migration planner
   goal: modernize

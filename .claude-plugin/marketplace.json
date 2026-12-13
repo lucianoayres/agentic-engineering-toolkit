@@ -48,8 +48,13 @@
       "version": "0.1.0",
       "category": "agent-spend",
       "keywords": [
-        "repository",
-        "report"
+        "tokens",
+        "cost",
+        "spend",
+        "budget",
+        "usage",
+        "claude-code",
+        "codex"
       ],
       "homepage": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/agent-spend-report",
       "license": "MIT"

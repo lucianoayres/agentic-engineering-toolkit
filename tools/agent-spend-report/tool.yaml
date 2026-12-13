@@ -12,5 +12,8 @@ status: active
 start_here: false
 requires: [node>=20]
 network: none
-reads: [file names in the current repository]
-keywords: [repository, report]
+reads:
+  - "Claude Code session logs in ~/.claude/projects: token counts, models, timestamps, working directories, and each session's prompts, read only to classify the task and never printed"
+  - "Codex session logs in ~/.codex/sessions: the same"
+  - with --prices only, your price file
+keywords: [tokens, cost, spend, budget, usage, claude-code, codex]
