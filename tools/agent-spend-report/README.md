@@ -67,10 +67,10 @@ codex plugin add agent-spend-report@agentic-engineering-toolkit
 2. Ask: "Where did my agent tokens go this month? My budget is 400M tokens."
 3. Read the report and the agent's explanation, then check its suggestion.
 
-The script also runs on its own:
+The script also runs on its own, with nothing to install: copy this tool's folder anywhere and run, from inside it,
 
 ```sh
-node skills/agent-spend-report/scripts/report.mjs [--days N | --month YYYY-MM] [--budget AMOUNT] [--prices FILE] [--json]
+node skills/agent-spend-report/scripts/report.mjs [--days N | --month YYYY-MM] [--budget AMOUNT] [--prices FILE] [--json] [--claude-dir DIR] [--codex-dir DIR]
 ```
 
 ### How it counts
@@ -91,7 +91,7 @@ Each API response counts once, even when the log repeats it. Subagent work count
 |---|---|---|
 | `--days N` | `30` | Report the last N days |
 | `--month YYYY-MM` | — | Report a calendar month instead. For the current month, the budget line projects the month-end total from the pace so far |
-| `--budget AMOUNT` | none | Warn at 80% of this amount, or when the month's projection exceeds it. Tokens (`400M`, `1.5B`), or the price file's currency with `--prices` |
+| `--budget AMOUNT` | none | Warn at 80% of this amount, or when the month's projection exceeds it. Tokens (`500K`, `400M`, `1.5B`), or the price file's currency with `--prices` |
 | `--prices FILE` | none | Add a cost column from your own per-million-token rates (see below) |
 | `--claude-dir DIR` | `$CLAUDE_CONFIG_DIR/projects` or `~/.claude/projects` | Where Claude Code keeps session logs |
 | `--codex-dir DIR` | `$CODEX_HOME/sessions` or `~/.codex/sessions` | Where Codex keeps session logs |
