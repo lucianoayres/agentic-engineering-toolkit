@@ -7,7 +7,7 @@ job: >-
   Breaks agent usage down by repo and task from local session logs, with a budget warning.
 agents: [claude-code, codex]
 version: 0.1.0
-verified: 2026-12-13
+verified: 2026-12-15
 status: active
 start_here: false
 requires: [node>=20]

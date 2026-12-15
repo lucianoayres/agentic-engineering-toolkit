@@ -6,7 +6,7 @@ job: >-
   Scores a repo for agent readiness and writes the AGENTS.md it is missing.
 agents: [claude-code, codex]
 version: 1.0.0
-verified: 2026-12-11
+verified: 2026-12-15
 status: active
 start_here: true
 requires: [node>=20]

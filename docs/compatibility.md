@@ -6,7 +6,7 @@ Every tool is re-verified monthly: its tests run against the latest Claude Code 
 
 | Tool | Version | Claude Code | Codex | Last verified | Status |
 |---|---|---|---|---|---|
-| [Adoption impact report](../tools/adoption-impact-report/) | 1.0.0 | Yes | Yes | 2026-12-11 | active |
-| [Agent guardrails](../tools/agent-guardrails/) | 1.0.0 | Yes | Yes | 2026-12-11 | active |
-| [Agent spend report](../tools/agent-spend-report/) | 0.1.0 | Yes | Yes | 2026-12-13 | active |
-| [Repo readiness audit](../tools/repo-readiness-audit/) | 1.0.0 | Yes | Yes | 2026-12-11 | active |
+| [Adoption impact report](../tools/adoption-impact-report/) | 1.0.0 | Yes | Yes | 2026-12-15 | active |
+| [Agent guardrails](../tools/agent-guardrails/) | 1.0.0 | Yes | Yes | 2026-12-15 | active |
+| [Agent spend report](../tools/agent-spend-report/) | 0.1.0 | Yes | Yes | 2026-12-15 | active |
+| [Repo readiness audit](../tools/repo-readiness-audit/) | 1.0.0 | Yes | Yes | 2026-12-15 | active |

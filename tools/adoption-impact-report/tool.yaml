@@ -6,7 +6,7 @@ job: >-
   Reads git and pull request history and reports cycle time, rework and reverts before and after AI adoption.
 agents: [claude-code, codex]
 version: 1.0.0
-verified: 2026-12-11
+verified: 2026-12-15
 status: active
 start_here: true
 requires: [node>=20, git]
