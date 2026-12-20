@@ -11,31 +11,33 @@ Run on fastify's pull request [#7095](https://github.com/fastify/fastify/pull/70
 ```markdown
 ## PR risk review: feat/reject-unknown-body-content-types → origin/main
 
-11 files, +357 −38 in 1 commit. Rules from: CONTRIBUTING.md, docs/Guides/Contributing.md, docs/Guides/Style-Guide.md. 2 high-risk, 2 medium, 7 low.
+11 files, +357 −38 in 1 commit. Rules from: CONTRIBUTING.md, docs/Guides/Contributing.md. 2 high-risk, 2 medium, 7 low.
 
 ### Needs a reviewer's eye
 
-1. **lib/validation.js:337**: The allowlist is built from the `schema.body.content` keys exactly as written. The request side (`contentType.mediaType`, checked at lib/handle-request.js:91) is lowercased and stripped to the essence type. So a key like `'Application/JSON'` or `'application/json; charset=utf-8'` can never match, and every request with a body to that route now gets a 415. Before this change such a route still worked: its body just went unvalidated. After it, the whole route is unreachable, and no test covers keys that aren't normalized. Normalize the keys (lowercase, drop parameters) or reject them when the route is registered. (baseline)
-2. **lib/handle-request.js:73**: This is a breaking change to the public HTTP behavior. Routes with `schema.body.content` now return 415 for media types that aren't listed but have a parser, and for bodies sent without a `Content-Type` (lines 73 and 91). The commit message says it is SemVer-major, but there is no migration note (docs/Guides has no Migration-Guide-V6.md). Users upgrading from v5 with catch-all, RegExp or custom parsers will start getting 415s, and only the reference docs tell them why. The PR also needs a SemVer-major label so a lead maintainer merges it. (R1, R2, baseline)
+1. **lib/handle-request.js:91** — Routes with `schema.body.content` now return 415 for every parseable media type not listed in the map, and for bodies sent without a `Content-Type`. Until now those requests reached the handler. The commit message calls this semver-major, but the branch adds no migration note: there is no v6 migration guide in `docs/Guides/`, and the changed reference docs do not say the behavior changed. Users of custom, RegExp or `*` parsers (multipart plugins, for example) will see working routes start failing after the upgrade with nothing to explain why, and a lead maintainer has to merge it. (R4, CONTRIBUTING.md:35; baseline)
+2. **lib/validation.js:337** — The allowlist is built from the raw `content` keys. The request side is lowercased and has its parameters stripped (`lib/content-type.js:147`). So a key such as `'application/JSON'` or `'application/json; charset=utf-8'` now matches no request, and every body to that route gets a 415, with no warning when the route is registered and no test covering it. Before this change, a mismatched key only skipped validation. Now it silently breaks the whole route. (baseline)
 
 ### Rule check
 
 | Rule | Source | Result |
 |---|---|---|
-| R1 External API changes go through a pull request that asks for feedback | CONTRIBUTING.md:27 | ✗ see 2 |
-| R2 A lead maintainer must merge SemVer-major changes | CONTRIBUTING.md:35 | ✗ see 2 |
-| R3 Don't bump version numbers in pull requests | CONTRIBUTING.md:62 | ✓ |
-| R4 A human must open the pull request (no pure-AI contributions) | CONTRIBUTING.md:38 | ✓ if you open it yourself; the commit has an AI co-author trailer |
-| R5 All tests must pass before merging | docs/Guides/Contributing.md:54 | ✓ existing tests updated to the new behavior (not run here) |
-| R6 Major features start with an issue | docs/Guides/Contributing.md:69 | ✓ references #7095 and supersedes #6957 |
-| R7 Follow the prevailing code style (StandardJS) | docs/Guides/Contributing.md:77 | ✓ |
-| R8 No contractions in docs | docs/Guides/Style-Guide.md:131 | ✓ |
+| R1 External API changes go through an internal PR for feedback | CONTRIBUTING.md:27 | ✓ |
+| R2 Two contributors or one core member approve | CONTRIBUTING.md:32 | n/a |
+| R3 All CI green before merge | CONTRIBUTING.md:34 | n/a |
+| R4 SemVer-major changes merged by a lead maintainer | CONTRIBUTING.md:35 | ✗ see 1 |
+| R5 Work on a non-main branch | CONTRIBUTING.md:26 | ✓ |
+| R6 PR opened by a human, not pure AI | CONTRIBUTING.md:38 | ✓ |
+| R7 No version bump in PRs | CONTRIBUTING.md:62 | ✓ |
+| R8 Major feature has an issue first | docs/Guides/Contributing.md:69 | ✓ |
+| R9 Contribution passes all tests | docs/Guides/Contributing.md:54 | n/a |
+| R10 Follow StandardJS and the docs style guide | docs/Guides/Contributing.md:77 | ✓ |
 
 ### Safe to skim
 
-- docs/Reference/ContentTypeParser.md, docs/Reference/Errors.md, docs/Reference/Routes.md, docs/Reference/Validation-and-Serialization.md: docs for the new 415 behavior; they match the code
-- test/schema-validation.test.js, test/internals/validation.test.js, test/internals/context.test.js: tests only; two "Skip validation" tests renamed and flipped to expect 415, new tests cover RegExp and catch-all parsers, attachValidation, missing Content-Type, empty bodies and QUERY
-- lib/symbols.js, lib/context.js: new symbol, initialized to null on every context so all contexts keep the same shape
+- lib/context.js, lib/symbols.js: add a new symbol and initialize it to null in the constructor, the same way the other schema slots are
+- docs/Reference/ContentTypeParser.md, Errors.md, Routes.md, Validation-and-Serialization.md: doc wording for the new 415 behavior
+- test/schema-validation.test.js, test/internals/validation.test.js, test/internals/context.test.js: tests only. Two old "skip validation" tests now assert 415; no tests were deleted
 
 Verdict: Fix 2 items first: 1, 2
 ```
@@ -49,14 +51,14 @@ claude plugin marketplace add lucianoayres/agentic-engineering-toolkit
 claude plugin install ai-pr-risk-reviewer@agentic-engineering-toolkit
 ```
 
-**Manual copy.** Copy `agents/ai-pr-risk-reviewer.md` from this folder into your repository's `.claude/agents/` (or `~/.claude/agents/` for every repository).
+**Manual copy.** Create `.claude/agents/` in your repository if it doesn't exist (or use `~/.claude/agents/` for every repository) and copy `agents/ai-pr-risk-reviewer.md` from this folder into it.
 
 **Offline or pinned.** Download `ai-pr-risk-reviewer--v<version>.zip` from the [releases](https://github.com/lucianoayres/agentic-engineering-toolkit/releases), unzip it, and add the folder as a local marketplace: `claude plugin marketplace add ./ai-pr-risk-reviewer`, then install as above.
 
 ## Use
 
 1. Check out the branch you're about to open a pull request from (uncommitted edits are included).
-2. Ask: "Have ai-pr-risk-reviewer review this branch." Name the base if it isn't `main`: "…against `release/2.x`."
+2. Ask: "Have ai-pr-risk-reviewer review this branch." It finds the base branch itself; name one only to compare against something else: "…against `release/2.x`."
 3. Fix the numbered items, or hand the report to your reviewer with the pull request.
 
 ### What it checks

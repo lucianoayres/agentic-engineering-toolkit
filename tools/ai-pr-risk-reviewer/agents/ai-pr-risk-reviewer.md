@@ -52,7 +52,7 @@ Report only what you can point to in the diff, with a file and a line in the new
 
 ## 5. Report
 
-Reply with exactly this shape and nothing before it:
+Reply with exactly this shape and nothing before it (use the singular for 1: "1 file", "1 commit", "1 item"):
 
 ```
 ## PR risk review: <branch> → <base>
@@ -81,5 +81,5 @@ Verdict: <one of the three below>
 
 - "Needs a reviewer's eye": at most 7 items, most serious first. Write `None.` if there are none.
 - "Rule check": one row per rule; ✓ met, ✗ broken (point to the finding), n/a when the change doesn't touch it. Leave the table out when there are no rule files.
-- "Safe to skim": the Low files, grouped.
+- "Safe to skim": the Low files, grouped. Write `None.` if there are none.
 - Verdict, one line: `Ready for review`, `Fix <n> items first: <numbers>`, or `Needs a design discussion: <why, one sentence>`.
