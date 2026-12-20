@@ -10,7 +10,10 @@ version: 0.1.0
 verified: 2026-12-20
 status: active
 start_here: false
-requires: []
+requires: [git]
 network: none
-reads: [files in the current repository]
-keywords: [subagent, review]
+reads:
+  - the current branch's diff, commits and untracked files against its base branch
+  - "rule files in the repository: AGENTS.md, CLAUDE.md, CONTRIBUTING.md, REVIEW.md, the pull request template, CODEOWNERS and the guides they link to"
+  - source files around the change, to check tests and callers
+keywords: [code review, pull request, review, risk, rules, subagent]

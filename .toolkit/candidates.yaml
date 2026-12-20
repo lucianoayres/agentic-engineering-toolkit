@@ -1,9 +1,4 @@
 # Tool ideas not built yet. A candidate becomes tools/<slug>/ when it's built, and is then removed here.
-- slug: ai-pr-risk-reviewer
-  name: AI PR risk reviewer
-  goal: faster-reviews
-  type: subagent
-  job: Checks every pull request against your repo's rules, so reviewers focus on the changes that need them.
 - slug: agent-audit-log
   name: Agent audit log
   goal: agent-autonomy

@@ -11,7 +11,11 @@
   "repository": "https://github.com/lucianoayres/agentic-engineering-toolkit",
   "license": "MIT",
   "keywords": [
-    "subagent",
-    "review"
+    "code review",
+    "pull request",
+    "review",
+    "risk",
+    "rules",
+    "subagent"
   ]
 }

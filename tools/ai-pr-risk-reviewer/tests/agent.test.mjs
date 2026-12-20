@@ -65,7 +65,7 @@ test('the report has a fixed shape: findings, rule check, safe to skim and a ver
 
 test('the README example has the same sections as the report the subagent writes', () => {
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
-  const example = readme.split('## Example output')[1].split('\n## ')[0];
+  const example = readme.split('## Example output')[1].split('\n## Install')[0];
   for (const h of ['## PR risk review:', "### Needs a reviewer's eye", '### Rule check', '### Safe to skim', 'Verdict:']) {
     assert.ok(example.includes(h), `example has ${h}`);
   }

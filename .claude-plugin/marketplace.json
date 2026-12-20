@@ -66,8 +66,12 @@
       "version": "0.1.0",
       "category": "faster-reviews",
       "keywords": [
-        "subagent",
-        "review"
+        "code review",
+        "pull request",
+        "review",
+        "risk",
+        "rules",
+        "subagent"
       ],
       "homepage": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/ai-pr-risk-reviewer",
       "license": "MIT"
