@@ -1,0 +1,16 @@
+slug: ai-pr-risk-reviewer
+name: >-
+  AI PR risk reviewer
+goal: faster-reviews
+type: subagent
+job: >-
+  Checks every pull request against your repo's rules, so reviewers focus on the changes that need them.
+agents: [claude-code]
+version: 0.1.0
+verified: 2026-12-20
+status: active
+start_here: false
+requires: []
+network: none
+reads: [files in the current repository]
+keywords: [subagent, review]

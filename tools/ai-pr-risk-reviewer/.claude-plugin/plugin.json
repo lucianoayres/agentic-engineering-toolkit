@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "ai-pr-risk-reviewer",
+  "version": "0.1.0",
+  "description": "Checks every pull request against your repo's rules, so reviewers focus on the changes that need them.",
+  "author": {
+    "name": "Luciano Ayres",
+    "url": "https://lucianoayres.com"
+  },
+  "homepage": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/ai-pr-risk-reviewer",
+  "repository": "https://github.com/lucianoayres/agentic-engineering-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "subagent",
+    "review"
+  ]
+}

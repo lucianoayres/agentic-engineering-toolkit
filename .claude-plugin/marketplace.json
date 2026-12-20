@@ -60,6 +60,19 @@
       "license": "MIT"
     },
     {
+      "name": "ai-pr-risk-reviewer",
+      "source": "./tools/ai-pr-risk-reviewer",
+      "description": "Checks every pull request against your repo's rules, so reviewers focus on the changes that need them.",
+      "version": "0.1.0",
+      "category": "faster-reviews",
+      "keywords": [
+        "subagent",
+        "review"
+      ],
+      "homepage": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/ai-pr-risk-reviewer",
+      "license": "MIT"
+    },
+    {
       "name": "repo-readiness-audit",
       "source": "./tools/repo-readiness-audit",
       "description": "Scores a repo for agent readiness and writes the AGENTS.md it is missing.",

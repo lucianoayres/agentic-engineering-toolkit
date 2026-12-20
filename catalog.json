@@ -26,7 +26,9 @@
       "reading": [
         "/ai-brief/cases/airbnb-test-migration/"
       ],
-      "tools": [],
+      "tools": [
+        "ai-pr-risk-reviewer"
+      ],
       "listings": []
     },
     {
@@ -241,6 +243,44 @@
         "configuration": "| Option | Default | Meaning |\n|---|---|---|\n| `--days N` | `30` | Report the last N days |\n| `--month YYYY-MM` | — | Report a calendar month instead. For the current month, the budget line projects the month-end total from the pace so far |\n| `--budget AMOUNT` | none | Warn at 80% of this amount, or when the month's projection exceeds it. Tokens (`500K`, `400M`, `1.5B`), or the price file's currency with `--prices` |\n| `--prices FILE` | none | Add a cost column from your own per-million-token rates (see below) |\n| `--claude-dir DIR` | `$CLAUDE_CONFIG_DIR/projects` or `~/.claude/projects` | Where Claude Code keeps session logs |\n| `--codex-dir DIR` | `$CODEX_HOME/sessions` or `~/.codex/sessions` | Where Codex keeps session logs |\n| `--json` | off | Machine-readable output |\n\nA price file lists your rates per million tokens, matched by the longest model-name prefix. The numbers below are placeholders; use the rates from your plan or contract:\n\n```json\n{\n  \"currency\": \"USD\",\n  \"models\": {\n    \"claude-sonnet\": { \"input\": 1.0, \"cache_write\": 1.25, \"cache_read\": 0.1, \"output\": 5.0 },\n    \"gpt-5\": { \"input\": 1.0, \"cache_read\": 0.1, \"output\": 5.0 }\n  }\n}\n```\n\nModels without a price are listed under the report and left out of the cost.",
         "rolling_out": "1. Agree on a period and a budget per engineer or per team, and keep one shared price file with your rates.\n2. Each engineer runs the report with `--json` at the end of the period. Logs stay on their machines; only the totals they choose to share move.\n3. Add the JSON files to a spreadsheet by repository and task kind, then compare per-session cost across kinds of work to decide where smaller models or tighter budgets fit.\n\nSee [rolling out to your organization](https://github.com/lucianoayres/agentic-engineering-toolkit/blob/main/docs/rolling-out.md).",
         "limits": "- It doesn't show what your provider bills. Subscription plans, discounts and batch rates differ from token counts; use the price file for an estimate.\n- It sees only logs on this machine. Sessions on other machines, in the cloud or deleted from the logs aren't counted.\n- It doesn't print or send your prompts. It reads each session's first prompt only to sort it into a task kind.\n- It doesn't use the network or change any files."
+      }
+    },
+    {
+      "slug": "ai-pr-risk-reviewer",
+      "name": "AI PR risk reviewer",
+      "goal": "faster-reviews",
+      "type": "subagent",
+      "job": "Checks every pull request against your repo's rules, so reviewers focus on the changes that need them.",
+      "agents": [
+        "claude-code"
+      ],
+      "version": "0.1.0",
+      "verified": "2026-12-20",
+      "status": "active",
+      "start_here": false,
+      "requires": [],
+      "network": "none",
+      "reads": [
+        "files in the current repository"
+      ],
+      "keywords": [
+        "subagent",
+        "review"
+      ],
+      "path": "tools/ai-pr-risk-reviewer",
+      "url": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/ai-pr-risk-reviewer",
+      "release_tag": "ai-pr-risk-reviewer--v0.1.0",
+      "install": {
+        "claude_code": "claude plugin install ai-pr-risk-reviewer@agentic-engineering-toolkit",
+        "codex": "codex plugin add ai-pr-risk-reviewer@agentic-engineering-toolkit"
+      },
+      "answer": "What this tool gives your team, in two or three sentences: the problem it removes, what it does about it, and what changes once it is installed. This paragraph is the short answer on the tool page, so keep it between forty and eighty words and write it for an engineering leader.",
+      "readme": {
+        "example_output": "```text\n1. src/billing/invoice.ts:42 — the new discount branch has no test; a wrong rate would ship silently.\n2. src/api/routes.ts:10 — the /export route's response shape changed; two clients read it.\n```",
+        "use": "1. Make a change in your repository.\n2. Ask: \"Have ai-pr-risk-reviewer review this before I commit.\"\n3. Read the findings and decide what to fix.",
+        "configuration": "Edit `agents/ai-pr-risk-reviewer.md` to change what it checks or how many findings it reports.",
+        "rolling_out": "Add the plugin to your shared agent settings. See [rolling out to your organization](https://github.com/lucianoayres/agentic-engineering-toolkit/blob/main/docs/rolling-out.md).",
+        "limits": "- It never edits files.\n- It reviews the uncommitted change only, not the whole repository."
       }
     },
     {

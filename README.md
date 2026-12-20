@@ -3,7 +3,7 @@
 Open-source agent tools to level up your engineering organization.
 
 <!-- generated:badges -->
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![CI](https://github.com/lucianoayres/agentic-engineering-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/lucianoayres/agentic-engineering-toolkit/actions/workflows/ci.yml) [![Tools](https://img.shields.io/badge/tools-6-informational.svg)](#tools-by-goal) ![Works with Claude Code and Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-555.svg)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![CI](https://github.com/lucianoayres/agentic-engineering-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/lucianoayres/agentic-engineering-toolkit/actions/workflows/ci.yml) [![Tools](https://img.shields.io/badge/tools-7-informational.svg)](#tools-by-goal) ![Works with Claude Code and Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-555.svg)
 <!-- /generated:badges -->
 
 Each tool does one job for coding agents like Claude Code and Codex: skills, hooks, subagents, local MCP servers, eval kits and CI actions. Every tool in this repo installs with one command, runs on your machine or in your own CI, and gives you a first result in minutes.
@@ -69,6 +69,14 @@ _How do you get every team getting the most out of coding agents?_
 |---|---|---|---|
 | [henshin](https://github.com/lucianoayres/henshin-harness) ↗ | An evolving agent harness: research-backed guidance, a teammate that pushes back, hooks for the basics, and retros that improve it. | Plugin | Claude Code, Codex |
 | [Repo readiness audit](tools/repo-readiness-audit/) | Scores a repo for agent readiness and writes the AGENTS.md it is missing. | Skill | Claude Code, Codex |
+
+### Ship faster with confident reviews
+
+_How do you keep reviews fast as agents write more of the code?_
+
+| Tool | What it does | Type | Works with |
+|---|---|---|---|
+| [AI PR risk reviewer](tools/ai-pr-risk-reviewer/) | Checks every pull request against your repo's rules, so reviewers focus on the changes that need them. | Subagent | Claude Code |
 
 ### Give agents more autonomy, safely
 
