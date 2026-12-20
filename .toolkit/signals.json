@@ -1,42 +1,41 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-20",
   "demand": {
     "scale-agents": {
-      "items": 1,
-      "terms": [
-        "agentic"
-      ]
+      "items": 0,
+      "terms": []
     },
     "faster-reviews": {
       "items": 0,
       "terms": []
     },
     "agent-autonomy": {
-      "items": 2,
+      "items": 3,
       "terms": [
         "agent security",
+        "guardrail",
         "safeguard"
       ]
     },
     "show-impact": {
       "items": 1,
       "terms": [
-        "measure"
+        "adoption"
       ]
     },
     "agent-spend": {
-      "items": 8,
+      "items": 3,
       "terms": [
-        "budget",
-        "cost",
         "pricing",
         "spend",
         "token"
       ]
     },
     "ai-features": {
-      "items": 0,
-      "terms": []
+      "items": 1,
+      "terms": [
+        "model upgrade"
+      ]
     },
     "modernize": {
       "items": 0,
@@ -50,11 +49,32 @@
   "ranks": {},
   "agents": {
     "claude-code": {
-      "latest": "2.1.346",
-      "changes": []
+      "latest": "2.1.353",
+      "changes": [
+        "2.1.353: Skills from MCP servers are now generally available",
+        "2.1.353: Mods: Added an `{ asApp: true }` option to `$.mcp.call`, to call MCP tools marked app-only (`_meta.ui.visibility: [\"app\"]`), which stay hidden from the model",
+        "2.1.353: Fixed a plugin's settings, secrets and data being deleted before managed `pluginRedirects` could move the plugin, when its old marketplace stopped listing it and `forceRemoveDeletedPlugins` was on",
+        "2.1.353: Fixed subagents starting in an empty folder after the folder Claude Code was started in is renamed or removed (regression in 2.1.348)",
+        "2.1.353: Fixed Claude missing finished background commands and agent results when you stop background agents with Ctrl+X Ctrl+K",
+        "2.1.353: Fixed Claude not using an MCP web search or fetch tool in auto mode when settings deny the built-in `WebSearch` or `WebFetch`",
+        "2.1.353: Fixed auto mode refusing a tool call once, so that Claude had to send it again, after a hook changed that call or an earlier one in the same reply",
+        "2.1.353: Fixed `SubagentStop` hooks being unable to block a subagent that reports through `SubagentHandback` (up to `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` times); `last_assistant_message` now holds that report",
+        "2.1.353: Fixed `FileChanged` hooks no longer firing for their `matcher` files after a Bash command ended in a folder outside the project",
+        "2.1.353: Fixed MCP tool calls failing with \"transport dropped mid-call\" or \"connection closed\" when only an HTTP server's notification stream had dropped, or while waiting for you to answer its question",
+        "2.1.353: Fixed Claude Code not reconnecting to HTTP MCP servers that answer with errors such as \"Invalid session ID\" after a restart",
+        "2.1.353: Fixed a case where an MCP tool call could run twice after an HTTP server rejected another request's credentials",
+        "2.1.353: Fixed the debug log missing stderr from connected local (stdio) MCP servers",
+        "2.1.353: Fixed MCP tool list changes being missed while a tool call started just after the server connected was running, and new tools disappearing when an older tool list arrived late",
+        "2.1.353: Fixed Stop not ending an MCP tool call waiting for its server to restart, or, in cloud, SDK and Remote Control sessions, a Bash command still running after a message interrupted the turn",
+        "2.1.353: Fixed marketplace and plugin installs and updates failing when git is set up for Git LFS but `git-lfs` is missing; installs now say when files came as LFS pointers",
+        "2.1.353: Fixed holding Enter after `/plugin`, `/plugin enable`, `/plugin disable` or Uninstall accidentally installing plugins or turning the wrong one on or off",
+        "2.1.353: Fixed `claude plugin install --config` saying only \"already installed\" after it saved new option values (anthropics/claude-code#102304)",
+        "2.1.353: Fixed `claude plugin validate --strict` passing a `commands`, `outputStyles` or `workflows` file in `plugin.json` that never loads because of its extension (anthropics/claude-code#114158)",
+        "2.1.353: Fixed `/run-skill-generator` missing an app's existing run skill when started from the root of a monorepo (anthropics/claude-code#81842)"
+      ]
     },
     "codex": {
-      "latest": "0.177.4",
+      "latest": "0.179.0",
       "changes": []
     }
   },
