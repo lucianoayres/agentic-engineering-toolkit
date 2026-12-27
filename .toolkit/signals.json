@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-27",
   "demand": {
     "scale-agents": {
       "items": 0,
@@ -10,11 +10,10 @@
       "terms": []
     },
     "agent-autonomy": {
-      "items": 3,
+      "items": 2,
       "terms": [
         "agent security",
-        "guardrail",
-        "safeguard"
+        "guardrail"
       ]
     },
     "show-impact": {
@@ -24,15 +23,15 @@
       ]
     },
     "agent-spend": {
-      "items": 3,
+      "items": 2,
       "terms": [
+        "cost",
         "pricing",
-        "spend",
-        "token"
+        "spend"
       ]
     },
     "ai-features": {
-      "items": 1,
+      "items": 2,
       "terms": [
         "model upgrade"
       ]
@@ -49,32 +48,32 @@
   "ranks": {},
   "agents": {
     "claude-code": {
-      "latest": "2.1.353",
+      "latest": "2.1.358",
       "changes": [
-        "2.1.353: Skills from MCP servers are now generally available",
-        "2.1.353: Mods: Added an `{ asApp: true }` option to `$.mcp.call`, to call MCP tools marked app-only (`_meta.ui.visibility: [\"app\"]`), which stay hidden from the model",
-        "2.1.353: Fixed a plugin's settings, secrets and data being deleted before managed `pluginRedirects` could move the plugin, when its old marketplace stopped listing it and `forceRemoveDeletedPlugins` was on",
-        "2.1.353: Fixed subagents starting in an empty folder after the folder Claude Code was started in is renamed or removed (regression in 2.1.348)",
-        "2.1.353: Fixed Claude missing finished background commands and agent results when you stop background agents with Ctrl+X Ctrl+K",
-        "2.1.353: Fixed Claude not using an MCP web search or fetch tool in auto mode when settings deny the built-in `WebSearch` or `WebFetch`",
-        "2.1.353: Fixed auto mode refusing a tool call once, so that Claude had to send it again, after a hook changed that call or an earlier one in the same reply",
-        "2.1.353: Fixed `SubagentStop` hooks being unable to block a subagent that reports through `SubagentHandback` (up to `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` times); `last_assistant_message` now holds that report",
-        "2.1.353: Fixed `FileChanged` hooks no longer firing for their `matcher` files after a Bash command ended in a folder outside the project",
-        "2.1.353: Fixed MCP tool calls failing with \"transport dropped mid-call\" or \"connection closed\" when only an HTTP server's notification stream had dropped, or while waiting for you to answer its question",
-        "2.1.353: Fixed Claude Code not reconnecting to HTTP MCP servers that answer with errors such as \"Invalid session ID\" after a restart",
-        "2.1.353: Fixed a case where an MCP tool call could run twice after an HTTP server rejected another request's credentials",
-        "2.1.353: Fixed the debug log missing stderr from connected local (stdio) MCP servers",
-        "2.1.353: Fixed MCP tool list changes being missed while a tool call started just after the server connected was running, and new tools disappearing when an older tool list arrived late",
-        "2.1.353: Fixed Stop not ending an MCP tool call waiting for its server to restart, or, in cloud, SDK and Remote Control sessions, a Bash command still running after a message interrupted the turn",
-        "2.1.353: Fixed marketplace and plugin installs and updates failing when git is set up for Git LFS but `git-lfs` is missing; installs now say when files came as LFS pointers",
-        "2.1.353: Fixed holding Enter after `/plugin`, `/plugin enable`, `/plugin disable` or Uninstall accidentally installing plugins or turning the wrong one on or off",
-        "2.1.353: Fixed `claude plugin install --config` saying only \"already installed\" after it saved new option values (anthropics/claude-code#102304)",
-        "2.1.353: Fixed `claude plugin validate --strict` passing a `commands`, `outputStyles` or `workflows` file in `plugin.json` that never loads because of its extension (anthropics/claude-code#114158)",
-        "2.1.353: Fixed `/run-skill-generator` missing an app's existing run skill when started from the root of a monorepo (anthropics/claude-code#81842)"
+        "2.1.354: Added fast mode for Opus 5.6 on Google Cloud's Agent Platform (Vertex) and Claude Models on Google Cloud (Anthropic managed)",
+        "2.1.354: Changed Opus and Sonnet to 5.6 on Google Cloud's Agent Platform and most Bedrock regions. With no quota, requests fail or hang: set `ANTHROPIC_DEFAULT_OPUS_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL`",
+        "2.1.354: Fixed `claude -p --json-schema` and workflow agents with a schema reporting success when the content filter stopped the reply (regression in 2.1.353)",
+        "2.1.354: Fixed subagents limited to Read, Grep and Glob receiving your recent messages in auto mode (regression in 2.1.347)",
+        "2.1.354: Fixed a background subagent with its own worktree editing your main checkout if it had changed nothing yet and was resumed after a usage limit or its turn limit",
+        "2.1.354: Fixed worktrees and branches of finished agents sometimes being left behind when several agents end at the same time",
+        "2.1.354: Fixed `claude -p` sometimes exiting before a background subagent reported back, when its Monitor or background command ended or it got a message just as it finished",
+        "2.1.354: Fixed `claude -p` stopping background subagents and workflows after 10 minutes while a scheduled wakeup still kept the run open",
+        "2.1.354: Fixed `claude -p --json-schema` returning no structured output when `--agent` names an agent with a `tools` list",
+        "2.1.354: Fixed prompt cache misses after a restart in `claude -p` and Agent SDK sessions, caused by a hint about charts in the system prompt that came and went",
+        "2.1.354: Fixed a subagent losing the result of its own subagent if that ran over two minutes, in cloud sessions",
+        "2.1.354: Fixed Claude stopping partway to ask what to do when you request more subagents than can run at once: it now starts the rest as others finish",
+        "2.1.354: Fixed Claude sometimes launching the next batch of subagents right after you stop all agents with Ctrl+X Ctrl+K",
+        "2.1.354: Fixed the web search limit not resetting for running subagents after you send a follow-up message in the desktop app, VS Code and cloud sessions",
+        "2.1.354: Fixed the reply box in `claude agents` closing when the list re-sorted, which sent the rest of the reply to a new or different session",
+        "2.1.354: Fixed `claude --model default` failing on Amazon Bedrock, Google Cloud's Agent Platform and Microsoft Foundry when the default model isn't enabled",
+        "2.1.354: Fixed skills and commands with `model: opus` or `sonnet` using the session's model when `availableModels` or your organization allows only an older version",
+        "2.1.354: Fixed a session staying on a skill's or command's `model`, meant for one turn, after you move it to the background or use `--continue` or `--resume`",
+        "2.1.354: Fixed fast mode staying on for the rest of the turn and in subagents after it was switched off",
+        "2.1.354: Fixed sign-in failing for some MCP servers that use Microsoft Entra ID, because Claude Code added a slash to the server's address"
       ]
     },
     "codex": {
-      "latest": "0.179.0",
+      "latest": "0.180.0",
       "changes": []
     }
   },
