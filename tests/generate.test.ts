@@ -17,7 +17,7 @@ test('output is deterministic', () => {
 
 test('the catalog is public data only: no goal priority or notes', () => {
   const cat = JSON.parse(read(rootWithTool(), 'catalog.json'));
-  assert.equal(cat.goals.length, 8);
+  assert.equal(cat.goals.length, 9);
   for (const g of cat.goals) assert.deepEqual(Object.keys(g), ['slug', 'title', 'question', 'answer', 'reading', 'tools', 'listings']);
   const [t] = cat.tools;
   assert.equal(t.job, JOB);

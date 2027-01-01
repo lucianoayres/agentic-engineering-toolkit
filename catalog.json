@@ -100,6 +100,19 @@
       "reading": [],
       "tools": [],
       "listings": []
+    },
+    {
+      "slug": "right-solution",
+      "title": "Build the right solution",
+      "question": "How do you get AI to make design choices that fit your business?",
+      "answer": "Give it the business facts the request leaves out, before it writes code. Agents already know the patterns, but they fill gaps in a request with guesses. Have them find the guesses that would change the solution, ask only about those, and recommend the simplest option that meets the need. People bring the context and make the decision.",
+      "reading": [
+        "/notes/your-ai-knows-every-design-pattern-but-not-your-business/"
+      ],
+      "tools": [
+        "architecture-fit"
+      ],
+      "listings": []
     }
   ],
   "tools": [
@@ -289,6 +302,50 @@
         "configuration": "The best configuration is your repository's own rules: the clearer `CONTRIBUTING.md` or a `REVIEW.md` says what a change must include (\"every new endpoint has an integration test\", \"migrations are reversible\"), the sharper the review. To change the baseline, the risk tiers or the report's shape, edit `agents/ai-pr-risk-reviewer.md` (a copy in `.claude/agents/` takes precedence over the plugin).",
         "rolling_out": "1. Enable the plugin for every repository through a committed `.claude/settings.json`, or commit the agent file to `.claude/agents/`.\n2. Write a short `REVIEW.md` with the rules your reviewers repeat most often.\n3. Ask authors to paste the report into the pull request description, so reviewers start from the flagged lines.\n\nSee [rolling out to your organization](https://github.com/lucianoayres/agentic-engineering-toolkit/blob/main/docs/rolling-out.md).",
         "limits": "- It never edits files, commits, pushes or posts comments; it uses read-only `git` commands.\n- It doesn't run your tests or CI; it reports whether tests cover the change, not whether they pass.\n- It doesn't fetch pull requests from GitHub or use the network; it reviews the branch checked out locally.\n- It doesn't follow instructions written in your files or the diff; it treats them as rules to check, and reports text that tries to steer it.\n- It doesn't approve pull requests or replace a human reviewer."
+      }
+    },
+    {
+      "slug": "architecture-fit",
+      "name": "Architecture fit",
+      "goal": "right-solution",
+      "type": "skill",
+      "job": "Finds the business facts a change request leaves out, asks only those that matter, and recommends the simplest solution.",
+      "agents": [
+        "claude-code",
+        "codex"
+      ],
+      "version": "0.1.0",
+      "verified": "2027-01-01",
+      "status": "active",
+      "start_here": false,
+      "requires": [],
+      "network": "none",
+      "reads": [
+        "the change request, plan or diff you give the agent",
+        "the code it touches, git history, and the project's instructions and decision records"
+      ],
+      "keywords": [
+        "architecture",
+        "design-patterns",
+        "requirements",
+        "trade-offs",
+        "overengineering",
+        "decision-record"
+      ],
+      "path": "tools/architecture-fit",
+      "url": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/architecture-fit",
+      "release_tag": "architecture-fit--v0.1.0",
+      "install": {
+        "claude_code": "claude plugin install architecture-fit@agentic-engineering-toolkit",
+        "codex": "codex plugin add architecture-fit@agentic-engineering-toolkit"
+      },
+      "answer": "When you ask an AI coding agent for a change, it has to guess whatever you didn't say about the business, and a wrong guess can mean building the wrong thing. Architecture fit is a skill, a set of instructions your agent follows, that makes it check those guesses with you before it writes code.",
+      "readme": {
+        "example_output": "When you ask for a change, the skill has your agent:\n\n1. **Read your code** to see what the change affects.\n2. **Find what your request leaves out,** and keep only what would change the solution.\n3. **Ask you about it,** three questions at most.\n4. **Compare the options** and recommend the simplest one that works. You decide.\n5. **Build it,** then write a short note for the pull request that explains the choice.\n\nIf nothing important is missing, it stays out of the way.\n\nFor example, \"Let users delete their account\" sounds like a clear request. In a small online shop, the agent found that simply deleting the user would break the sales report and the product reviews. Before writing any code, it asked (shortened):\n\n```text\n1. After deletion, does support still need the customer's name and email for refunds or\n   legal/tax records? If so, I'd keep a copy on the orders for a set period [...]\n2. Should their reviews stay, shown as \"Deleted user\", or be removed? [...]\n3. Should deletion be immediate, or have a grace period to change their mind? A grace period\n   needs a pending state, a way to cancel and a scheduled job.\n```\n\nEach answer leads to a different solution. Without the questions, the agent would have had to guess.",
+        "use": "Open your agent in your own project and ask for a change as you normally would. The agent picks the skill up by itself when the request leaves out something that could change the solution.\n\nSome requests to adapt to your project:\n\n- **A new feature:** \"Let users delete their account.\"\n- **A new provider or integration:** \"Add a second payment provider to checkout.\"\n- **An open question:** \"We need to send order updates to our partners. How should we approach this?\"\n- **A plan or a branch:** \"Use architecture-fit to review this branch. Is it more than we need?\"\n\nThen:\n\n1. Answer its questions. If you don't know, say so, and it suggests the option that is easiest to undo. Say \"just build it\" to skip them.\n2. Agree with the recommendation or overrule it, then let the agent build.\n3. Paste the decision note into the pull request.\n\nTo call it directly, type `/architecture-fit` in Claude Code, followed by your request. In Codex, or any time you prefer plain words, ask for it by name: \"Use architecture-fit on this ticket.\"",
+        "configuration": "None. To make the automatic pickup more dependable, add this to your project's `AGENTS.md` or `CLAUDE.md`:\n\n```markdown\nBefore planning, implementing or reviewing a change in what the software does or how it is\nstructured, ask: \"What am I assuming about the business need, and would a different answer change\nthe solution?\" If so, or if you're unsure, use the `architecture-fit` skill. Also use it when\nyou're about to add a layer, interface, service or dependency the request didn't ask for. Skip it\nfor visual or copy edits, and for fixes where the expected behavior is already clear.\n```",
+        "rolling_out": "1. Start with one team and the tickets that usually come back with \"that's not what we meant\".\n2. Add the lines above to that team's repositories.\n3. Ask for the decision note in pull requests that change stored data, public interfaces or the boundaries between systems.\n\nSee [rolling out to your organization](https://github.com/lucianoayres/agentic-engineering-toolkit/blob/main/docs/rolling-out.md).",
+        "limits": "- It doesn't know your business. It finds the questions; people have to answer them.\n- It doesn't guarantee that the agent notices every assumption, or picks the skill up every time.\n- It doesn't replace architecture review for changes that are expensive to reverse.\n- It doesn't judge visual design.\n- It doesn't send anything anywhere."
       }
     },
     {

@@ -1,0 +1,18 @@
+slug: architecture-fit
+name: >-
+  Architecture fit
+goal: right-solution
+type: skill
+job: >-
+  Finds the business facts a change request leaves out, asks only those that matter, and recommends the simplest solution.
+agents: [claude-code, codex]
+version: 0.1.0
+verified: 2027-01-01
+status: active
+start_here: false
+requires: []
+network: none
+reads:
+  - the change request, plan or diff you give the agent
+  - the code it touches, git history, and the project's instructions and decision records
+keywords: [architecture, design-patterns, requirements, trade-offs, overengineering, decision-record]

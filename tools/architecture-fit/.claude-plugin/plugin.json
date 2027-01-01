@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "architecture-fit",
+  "version": "0.1.0",
+  "description": "Finds the business facts a change request leaves out, asks only those that matter, and recommends the simplest solution.",
+  "author": {
+    "name": "Luciano Ayres",
+    "url": "https://lucianoayres.com"
+  },
+  "homepage": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/architecture-fit",
+  "repository": "https://github.com/lucianoayres/agentic-engineering-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "design-patterns",
+    "requirements",
+    "trade-offs",
+    "overengineering",
+    "decision-record"
+  ]
+}

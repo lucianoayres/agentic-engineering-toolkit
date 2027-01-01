@@ -77,6 +77,23 @@
       "license": "MIT"
     },
     {
+      "name": "architecture-fit",
+      "source": "./tools/architecture-fit",
+      "description": "Finds the business facts a change request leaves out, asks only those that matter, and recommends the simplest solution.",
+      "version": "0.1.0",
+      "category": "right-solution",
+      "keywords": [
+        "architecture",
+        "design-patterns",
+        "requirements",
+        "trade-offs",
+        "overengineering",
+        "decision-record"
+      ],
+      "homepage": "https://github.com/lucianoayres/agentic-engineering-toolkit/tree/main/tools/architecture-fit",
+      "license": "MIT"
+    },
+    {
       "name": "repo-readiness-audit",
       "source": "./tools/repo-readiness-audit",
       "description": "Scores a repo for agent readiness and writes the AGENTS.md it is missing.",

@@ -1,0 +1,16 @@
+slug: right-solution
+order: 9
+title: Build the right solution
+question: How do you get AI to make design choices that fit your business?
+answer: >-
+  Give it the business facts the request leaves out, before it writes code. Agents already know the patterns, but they fill gaps in a request with guesses. Have them find the guesses that would change the solution, ask only about those, and recommend the simplest option that meets the need. People bring the context and make the decision.
+priority: normal
+reading:
+  - /notes/your-ai-knows-every-design-pattern-but-not-your-business/
+keywords:
+  - software architecture
+  - design pattern
+  - technical decision
+  - overengineering
+  - business context
+  - trade-off
